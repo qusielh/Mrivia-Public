@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mrivia Bloom - Trial Lobby</title>
+<script>
+/* lobby switching: remember choice in localStorage, no server/route changes */
+(function () {
+    window.switchLobby = function (target) {
+        try {
+            var ov = document.createElement('div');
+            ov.style.cssText = 'position:fixed;inset:0;background:#0b0409;z-index:2147483647;opacity:0;transition:opacity .18s ease;';
+            document.body.appendChild(ov);
+            requestAnimationFrame(function () { ov.style.opacity = '1'; });
+        } catch (e) { }
+        try { localStorage.setItem('mrivia_lobby_pref', target); } catch (e) { }
+        setTimeout(function () { location.href = (target === 'bloom') ? '/bloom' : '/lobby'; }, 180);
+    };
+    try {
+        sessionStorage.removeItem('mrivia_bloom_bounce');
+        localStorage.setItem('mrivia_lobby_pref', 'bloom');
+    } catch (e) { }
+})();
+</script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Silkscreen&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MRIVIA BLOOM — THE GARDEN'S OWN LOBBY (self-contained)
+   Grounded in the garden's own palette, fonts & sakura imagery.
+   ============================================================ */
+
+:root{
+    --font-pixel: "Silkscreen", system-ui, sans-serif;
+    --font-display: "Fredoka", "Quicksand", system-ui, sans-serif;
+    --font-sans: "Quicksand", system-ui, sans-serif;
+    --background: oklch(0.2 0.05 340);
+    --foreground: oklch(0.98 0.01 90);
+    --card: oklch(0.24 0.05 340 / 0.78);
+    --sakura: oklch(0.82 0.14 355);
+    --warning-gold: #ffca1a;
+    --diamond: #4dede2;
+    --redstone: #ff5e5e;
+    --bright-rose: #ff4081;
+    --gold: #ffd700;
+    --emerald: #2ecc71;
+    --ember: #ff914d;
+    --muted: oklch(0.75 0.04 350);
+    --line: rgba(255, 183, 197, 0.16);
+    --accent: var(--diamond);
+    --ease: cubic-bezier(.22,1,.36,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+    min-height:100dvh;
+    position:relative;
+    overflow-x:hidden;
+    background-color:var(--background);
+    color:var(--foreground);
+    font-family:var(--font-sans);
+    display:flex;flex-direction:column;
+}
+p,.text-white-75,.notice-point p,.lobby-notice-block p,.story-content p{
+    text-wrap:pretty;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;
+}
+
+/* scrollbar — sleek dark sakura, zero white */
+*{scrollbar-width:thin;scrollbar-color:rgba(255,183,197,.3) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,183,197,.25);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,183,197,.5)}
+::selection{background:rgba(255,64,129,.35);color:#fff}
+
+/* ---------- hero background — the garden's own photo ---------- */
+.hero-bg{
+    position:fixed;inset:0;width:100%;height:100%;
+    object-fit:cover;z-index:-3;filter:saturate(1.05);
+}
+.hero-overlay{
+    position:fixed;inset:0;
+    background:linear-gradient(to bottom,rgba(20,12,18,.28),rgba(20,12,18,.82));
+    z-index:-2;pointer-events:none;
+}
+.sakura-veil{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 42%,rgba(20,12,18,.16),rgba(20,12,18,.66) 78%);
+}
+#skyCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* swaying butterflies (kept from the lobby) */
+.butterfly{position:fixed;z-index:2;pointer-events:none;opacity:.9;width:38px;height:38px;animation:sWay 7s ease-in-out infinite alternate}
+.butterfly svg{width:100%;height:100%;filter:drop-shadow(0 0 8px rgba(255,183,197,.6));animation:flap 3.4s ease-in-out infinite}
+.butterfly.left{left:1.2rem;top:18%}
+.butterfly.right{right:1.2rem;top:66%;animation-delay:-2.2s}
+.butterfly.right svg{animation-delay:-1.3s}
+@keyframes sWay{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(14px) rotate(8deg)}}
+@keyframes flap{0%,100%{transform:scale(1,1)}50%{transform:scale(.72,1.28)}}
+
+/* ---------- the waypost — a crafted banner, not a nav bar ---------- */
+.topnav{
+    position:sticky;top:0;z-index:40;flex:none;
+    margin:.7rem auto .2rem;
+    align-self:center;width:min(1280px,calc(100% - 1.4rem));
+    display:flex;align-items:center;gap:1rem;
+    padding:.6rem 1rem;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,183,197,.22);border-radius:20px;
+    background-image:
+        radial-gradient(circle at 14px 14px, rgba(255,183,197,.85) 1.5px, transparent 2.4px),
+        radial-gradient(circle at calc(100% - 14px) 14px, rgba(255,183,197,.85) 1.5px, transparent 2.4px),
+        radial-gradient(circle at 14px calc(100% - 14px), rgba(77,237,226,.6) 1.5px, transparent 2.4px),
+        radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), rgba(77,237,226,.6) 1.5px, transparent 2.4px),
+        linear-gradient(180deg,oklch(0.23 0.055 345 / .78),oklch(0.15 0.042 340 / .84));
+    box-shadow:0 14px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1),inset 0 -2px 0 rgba(0,0,0,.35);
+}
+.topnav::before{ /* aurora breath on the edges */
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:
+        radial-gradient(30% 95% at 4% 0%, rgba(255,64,129,.26), transparent 70%),
+        radial-gradient(26% 85% at 98% 100%, rgba(77,237,226,.2), transparent 70%);
+    animation:breath 6s ease-in-out infinite;
+}
+@keyframes breath{0%,100%{opacity:.55}50%{opacity:1}}
+.topnav::after{ /* sheen sweep across the glass */
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;
+    background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.09) 46%,rgba(255,215,215,.15) 50%,rgba(255,255,255,.09) 54%,transparent 68%);
+    background-size:240% 100%;background-position:120% 0;
+    animation:sheen 8s ease-in-out infinite;
+}
+@keyframes sheen{0%,58%{background-position:130% 0}100%{background-position:-40% 0}}
+.nav-sign{display:flex;flex-direction:column;align-items:flex-start;line-height:1;min-width:0}
+.crest-word{
+    font-family:var(--font-display);font-weight:700;font-size:1.3rem;letter-spacing:.03em;
+    background:linear-gradient(100deg,#fff6f8,var(--sakura) 45%,#ffd3de 62%,var(--diamond));
+    -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+}
+.crest-petal{
+    display:inline-block;vertical-align:middle;margin-left:.55rem;width:10px;height:10px;
+    border-radius:2px 5px 2px 5px;background:linear-gradient(135deg,#ffd3de,var(--bright-rose));
+    box-shadow:0 0 12px 3px rgba(255,64,129,.5);animation:petalSpin 5s linear infinite;
+}
+@keyframes petalSpin{to{transform:rotate(360deg)}}
+.nav-sub{font-family:var(--font-pixel);font-size:.4rem;letter-spacing:.34em;color:rgba(255,183,197,.55);margin-top:.3rem}
+.command-spacer{flex:1}
+
+/* the command tray — carved groove holding spelt tokens */
+.tray{display:flex;align-items:center;gap:.45rem;background:oklch(0.11 0.02 340 / .78);border:1px solid rgba(255,183,197,.12);border-radius:15px;padding:4px}
+.rack-btn{
+    display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;
+    font-family:var(--font-pixel);font-size:.6rem;letter-spacing:.05em;
+    border-radius:11px;padding:.52rem .7rem;text-decoration:none;cursor:pointer;
+    transition:transform .16s var(--ease),box-shadow .16s,filter .2s;
+}
+.rack-btn:hover{transform:translateY(-3px)}
+/* ☰ Menu — the deep-rose token with pulse flag */
+.rack-btn.menu{color:#fff;background:linear-gradient(180deg,oklch(0.46 0.11 356 / .95),oklch(0.32 0.08 348 / .96));border:1px solid rgba(255,64,129,.75);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 3px 0 oklch(0.2 0.06 348 / .96),0 7px 14px rgba(0,0,0,.4)}
+.rack-btn.menu:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 5px 0 oklch(0.2 0.06 348 / .96),0 14px 26px rgba(255,64,129,.5)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+.traveler{
+    display:flex;align-items:center;gap:.55rem;flex:none;
+    border:1px solid oklch(0.5 0.08 350 / .5);border-radius:11px;
+    background:linear-gradient(180deg,oklch(0.3 0.06 345 / .7),oklch(0.2 0.05 340 / .8));padding:.34rem .6rem .34rem .86rem;
+}
+.traveler .portrait{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;font-family:var(--font-pixel);font-size:.5rem;color:#2a0d18;background:linear-gradient(135deg,var(--sakura),#ffb7c5 55%,var(--bright-rose))}
+.traveler .who{line-height:1}
+.traveler .who b{font-family:var(--font-display);font-weight:600;font-size:.8rem;display:block}
+.traveler .who span{font-family:var(--font-pixel);font-size:.42rem;color:var(--muted);letter-spacing:.1em;display:block;margin-top:.14rem}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);flex:none;box-shadow:0 0 9px 2px rgba(46,204,113,.6)}
+/* ---------- arena : mode rail + codex theater, one locked screen ---------- */
+.arena{
+    position:relative;z-index:3;max-width:1280px;margin:0 auto;width:100%;
+    padding:clamp(.5rem,1.6vh,1rem) 1.2rem .8rem;flex:1 1 auto;min-height:0;
+    display:flex;gap:1.1rem;align-items:center;
+}
+.mode-rail{
+    flex:none;width:158px;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,oklch(0.24 0.05 340 / .74),oklch(0.16 0.04 340 / .86));
+    border:2px solid oklch(0.5 0.08 350 / .9);border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    padding:.7rem .6rem;
+}
+.rail-cap{
+    display:flex;align-items:center;justify-content:center;gap:.45rem;flex:none;
+    font-family:var(--font-pixel);font-size:.4rem;letter-spacing:.22em;color:var(--muted);
+    padding-bottom:.5rem;border-bottom:1px dashed var(--line);margin-bottom:.55rem;
+}
+.rail-dot{width:6px;height:6px;border-radius:50%;background:var(--sakura);box-shadow:0 0 8px 2px rgba(255,64,129,.55);animation:blink 1.6s infinite}
+.rail-slabs{flex:1 1 auto;display:flex;flex-direction:column;gap:.5rem;justify-content:center}
+.rail-slabs::-webkit-scrollbar{width:0}
+
+/* compact trial tokens — a row: icon + name */
+.trial-slab{
+    position:relative;cursor:pointer;user-select:none;text-align:left;flex:none;
+    display:flex;align-items:center;gap:.55rem;
+    background:linear-gradient(180deg,oklch(0.27 0.05 340 / .85),oklch(0.19 0.04 340 / .96));
+    border:2px solid rgba(255,255,255,.12);
+    border-radius:13px;padding:8px 9px;overflow:hidden;
+    transition:transform .3s var(--ease),border-color .3s,box-shadow .3s,background .3s;
+}
+.trial-slab::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(120% 120% at 0% 50%,var(--accent-glow,rgba(255,64,129,.24)),transparent 70%);
+    opacity:0;transition:opacity .3s;
+}
+.trial-slab:hover{transform:translateX(5px)}
+.trial-slab:hover::before{opacity:.9}
+.trial-slab.active{
+    border-color:var(--accent,var(--diamond));
+    box-shadow:0 0 0 1px var(--accent,var(--diamond)),0 12px 26px -10px var(--accent-shadow,rgba(77,237,226,.45));
+    background:linear-gradient(180deg,oklch(0.29 0.06 340 / .88),oklch(0.21 0.05 340 / .96));
+}
+.trial-slab.active::before{opacity:1}
+.trial-slab .ins{position:relative;z-index:1;display:flex;align-items:center;gap:.55rem;width:100%}
+.slab-icon-pedestal{
+    width:28px;height:28px;flex:none;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);position:relative;
+    transition:box-shadow .3s,border-color .3s,background .2s;
+}
+.trial-slab:hover .slab-icon-pedestal{background:rgba(255,255,255,.08)}
+.trial-slab.active .slab-icon-pedestal{border-color:var(--accent,var(--diamond));box-shadow:0 0 12px -3px var(--accent,var(--diamond))}
+.slab-icon-pedestal svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+.slab-icon-pedestal .szc-icon-trio{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1}
+.slab-icon-pedestal .szc-icon-trio .trow{display:flex;gap:1px}
+.slab-icon-pedestal .szc-icon-trio img{width:9px;height:9px;object-fit:contain;image-rendering:pixelated;border-radius:2px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
+.trial-slab .slab-title{font-family:var(--font-display);font-weight:700;font-size:.88rem;margin:0;line-height:1.1;text-shadow:0 1px 5px rgba(0,0,0,.6);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* codex theater — the stage card */
+.theater-stage-card{
+    position:relative;flex:1 1 auto;min-width:0;min-height:0;
+    background:linear-gradient(180deg,oklch(0.26 0.05 340 / .78),oklch(0.18 0.04 340 / .86));
+    border:2px solid var(--accent,rgba(77,237,226,.55));border-radius:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.7rem;overflow:hidden;
+    justify-content:center;transition:border-color .3s;
+}
+
+/* stage header pills */
+.stage-head{display:flex;align-items:center;justify-content:flex-end;gap:.8rem;flex-wrap:wrap}
+.mode-badge{
+    font-family:var(--font-pixel);font-size:.46rem;letter-spacing:.1em;
+    border:1px solid var(--line);border-radius:999px;padding:.4rem .7rem;color:var(--foreground);
+    background:oklch(0.14 0.03 340 / .8);
+}
+.mode-badge b{color:var(--accent)}
+/* living stage — a fixed window (stable across modes) */
+.stage-living{
+    position:relative;border-radius:18px;flex:none;
+    height:clamp(168px,29vh,300px);
+    background:radial-gradient(130% 150% at 50% 0%,oklch(0.32 0.06 340 / .6),oklch(0.14 0.03 340 / .85));
+    border:1px solid var(--line);overflow:hidden;
+    display:grid;place-items:center;padding:.8rem;
+    transition:border-color .35s;
+}
+.stage-living::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 42px rgba(0,0,0,.5)}
+.stage-living.sweep{animation:stageIn .34s var(--ease)}
+@keyframes stageIn{from{opacity:.1;transform:scale(.975)}to{opacity:1;transform:none}}
+
+/* Classic — runic slots */
+.classic-runic-slots{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.rune,.blank{
+    width:clamp(38px,5vw,54px);height:clamp(50px,6vw,64px);border-radius:10px;display:grid;place-items:center;
+    font-family:var(--font-display);font-weight:600;font-size:clamp(1.1rem,2.4vw,1.6rem);
+}
+.rune{
+    position:relative;
+    background:repeating-conic-gradient(rgba(255,255,255,.05) 0% 25%,transparent 0% 50%);
+    background-size:12px 12px;border:2px dashed rgba(77,237,226,.4);color:rgba(77,237,226,.5);
+}
+.rune .glyph{
+    position:absolute;inset:0;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(180deg,oklch(0.5 0.12 190 / .35),oklch(0.22 0.07 190 / .6));
+    border:2px solid rgba(77,237,226,.7);color:var(--diamond);
+    text-shadow:0 0 18px rgba(77,237,226,.8);box-shadow:0 6px 20px -6px rgba(77,237,226,.5);
+    opacity:0;transition:opacity .5s ease;
+    animation:charPulse 2.2s ease-in-out infinite;
+}
+.rune.show .glyph{opacity:1}
+.rune.show{color:transparent}
+.blank{
+    background:repeating-conic-gradient(rgba(255,255,255,.05) 0% 25%,transparent 0% 50%);
+    background-size:12px 12px;border:2px dashed rgba(77,237,226,.4);color:rgba(77,237,226,.5);
+}
+@keyframes charPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* Pixelary — live studio */
+.pixelary-studio-canvas{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;justify-content:center;padding:8px 14px;background:#ffffff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.7);border:2px solid rgba(255,64,129,.3)}
+.pixelary-studio-canvas .brush{font-size:2.4rem;filter:drop-shadow(0 0 14px rgba(255,64,129,.5))}
+.studio-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.studio-tag{font-family:var(--font-pixel);font-size:.55rem;letter-spacing:.14em;color:#1b0f1c}
+.pal-dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(0,0,0,.2);box-shadow:0 2px 6px rgba(0,0,0,.3);display:inline-block}
+.pix-canvas{display:grid;grid-template-columns:repeat(11,12px);grid-auto-rows:12px;background:#fdf3ea;border:2px solid rgba(0,0,0,.18);border-radius:10px;padding:5px;box-shadow:inset 0 2px 8px rgba(0,0,0,.18);width:max-content}
+.pix-canvas i{width:12px;height:12px;display:block;opacity:0;transition:opacity .09s}
+.pix-canvas i.on{opacity:1}
+
+/* Recipe — craft grid */
+.recipe-crafting-panel{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;justify-content:center}
+.recipe-crafting-grid{display:grid;grid-template-columns:repeat(3,clamp(34px,4vw,40px));gap:4px;background:rgba(0,0,0,.55);padding:6px;border-radius:10px;border:2px solid rgba(255,215,0,.4)}
+.recipe-crafting-grid .slot{
+    width:100%;aspect-ratio:1;border-radius:6px;border:2px solid rgba(255,255,255,.14);
+    background:rgba(20,12,18,.8);display:grid;place-items:center;
+}
+.recipe-crafting-grid .slot img{width:70%;height:70%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+.recipe-crafting-grid .slot.on{border-color:rgba(255,215,0,.8);background:radial-gradient(circle at 50% 40%,rgba(255,215,0,.28),rgba(20,12,18,.85));box-shadow:0 0 16px -4px rgba(255,215,0,.8)}
+.craft-side{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.craft-arrow{font-family:var(--font-pixel);font-size:.8rem;color:var(--gold);animation:versusPulse 2s infinite}
+.craft-label{font-family:var(--font-pixel);font-size:.42rem;letter-spacing:.12em;color:var(--gold);margin-top:.5rem;text-align:center}
+
+/* Minele — wordle tiles */
+.wordle-isometric-row{display:flex;gap:.55rem;flex-wrap:wrap;justify-content:center}
+.wordle-isometric-row .tile{
+    width:clamp(42px,5vw,58px);aspect-ratio:1;border-radius:12px;
+    display:grid;place-items:center;color:#fff;font-family:var(--font-pixel);font-size:.8rem;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.18);
+    animation:wtIn .55s var(--ease);
+}
+.wordle-isometric-row .tile.g{background:linear-gradient(180deg,#2ecc71,#1f9d53);box-shadow:0 0 16px -2px rgba(46,204,113,.6)}
+.wordle-isometric-row .tile.y{background:linear-gradient(180deg,#f39c12,#c97a08);box-shadow:0 0 16px -2px rgba(243,156,18,.6)}
+.wordle-isometric-row .tile.n{background:linear-gradient(180deg,#2c3e50,#1a2530)}
+@keyframes wtIn{from{transform:translateY(-16px) rotateX(70deg);opacity:0}to{transform:none;opacity:1}}
+
+/* SZC — the battle triangle */
+.szc-battle-triangle{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;justify-content:center}
+.szc-mob-head{
+    width:clamp(52px,6vw,74px);height:clamp(52px,6vw,74px);object-fit:contain;
+    border-radius:14px;image-rendering:pixelated;
+    filter:drop-shadow(0 0 12px rgba(255,145,77,.5));background:oklch(0.15 0.03 340 / .85);
+    border:2px solid rgba(255,145,77,.45);padding:.45rem;
+    animation:mobFloat 3s ease-in-out infinite;
+}
+@keyframes mobFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.szc-vs{font-family:var(--font-pixel);font-size:.85rem;color:var(--ember);animation:versusPulse 1.8s infinite}
+@keyframes versusPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+
+/* narrative — a single compact story line */
+.scene-narrative-box{margin-top:.55rem;text-align:center}
+.scene-narrative-text{
+    font-size:.84rem;line-height:1.5;color:var(--foreground);font-weight:600;margin:0;
+    min-height:2.6em;text-shadow:0 1px 6px rgba(0,0,0,.55);transition:opacity .25s;
+}
+.scene-narrative-text .hl{color:var(--sakura)}
+.scene-narrative-text .hl2{color:var(--accent)}
+
+/* action controls */
+.action-pedestal{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.action-pedestal>div{min-width:0}
+.action-caption{font-family:var(--font-sans);font-weight:600;font-size:.74rem;color:var(--muted);display:block;margin-top:.35rem;line-height:1.4}
+.action-caption .small{font-family:var(--font-pixel);font-size:.4rem;color:var(--accent,butter);letter-spacing:.05em}
+.d-flex-2{display:flex;gap:.6rem;flex-wrap:wrap}
+#joinBox{
+    margin-top:.8rem;background:oklch(0.14 0.03 340 / .8);border:2px solid var(--sakura);
+    border-radius:12px;padding:.9rem;
+}
+#joinBox label{font-family:var(--font-pixel);color:var(--sakura);font-size:.58rem;display:block;margin-bottom:.5rem;letter-spacing:.1em}
+.join-inline{display:flex;gap:.5rem;flex-wrap:wrap}
+.join-inline .mc-input{flex:1;min-width:150px}
+
+/* ============================================================
+   mincRaft buttons — the game's chunky tokens
+   ============================================================ */
+.mc-btn{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    padding:.8rem 1.4rem;width:100%;
+    font-family:var(--font-display);font-weight:700;font-size:.95rem;letter-spacing:.04em;
+    border-radius:10px;border:2px solid #000000;color:var(--foreground);cursor:pointer;user-select:none;
+    text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.6);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.25);
+    transition:transform .08s ease,box-shadow .08s ease,filter .15s ease;
+}
+.mc-btn:hover{filter:brightness(1.1) saturate(1.05);transform:translateY(-1px);color:currentColor}
+.mc-btn:active{transform:translateY(3px)}
+.mc-btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important;filter:grayscale(.6)}
+.mc-btn.btn-sm{padding:.42rem .85rem;font-size:.78rem;width:auto}
+.mc-btn.btn-auto{width:auto}
+.mc-btn.diamond{background:linear-gradient(180deg,#6bf5ed 0%,#4dede2 45%,#23cbc0 100%);border-color:#17837c;color:#112d2a;text-shadow:0 1px 0 rgba(255,255,255,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.35),0 4px 0 #136a65}
+.mc-btn.diamond:hover{color:#112d2a}
+.mc-btn.sakura{background:linear-gradient(180deg,#ffc2d4 0%,#ff8fab 45%,#f46086 100%);border-color:#851234;color:#2a0410;text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.25),0 4px 0 #700c2a}
+.mc-btn.sakura:hover{color:#2a0410}
+.mc-btn.gold{background:linear-gradient(180deg,#fede4b 0%,#ffca1a 45%,#d9a304 100%);border-color:#795b00;color:#382a00;text-shadow:0 1px 0 rgba(255,255,255,.3);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.3),0 4px 0 #5c4500}
+.mc-btn.gold:hover{color:#382a00}
+.mc-btn.lapis{background:linear-gradient(180deg,#6381ff 0%,#4b6bfb 45%,#2a49d1 100%);border-color:#162a8c;color:#ffffff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.4),0 4px 0 #122271}
+.mc-btn.lapis:hover{color:#ffffff}
+.mc-btn.stone{background:linear-gradient(180deg,#a3a3a5 0%,#8b8b8d 45%,#6a6a6c 100%);border-color:#404041;color:#ffffff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.35),0 4px 0 #313132}
+.mc-btn.stone:hover{color:#ffffff}
+.mc-btn.redstone{background:linear-gradient(180deg,#ff7b6b 0%,#f54834 45%,#c7261a 100%);border-color:#8b1508;color:#ffffff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.4),0 4px 0 #6b1005}
+.mc-btn.redstone:hover{color:#ffffff}
+.mc-btn.emerald{background:linear-gradient(180deg,#7bf08a 0%,#37c95a 45%,#159a3a 100%);border-color:#0b5a22;color:#06210f;text-shadow:0 1px 0 rgba(255,255,255,.35);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.3),0 4px 0 #0a4a1c}
+.mc-btn.emerald:hover{color:#06210f}
+
+.mc-input,.mc-textarea{
+    width:100%;background:oklch(0.14 0.03 340 / .85);border:2px solid rgba(255,183,197,.22);border-radius:8px;color:var(--foreground);
+    font-family:var(--font-sans);font-weight:600;font-size:.9rem;padding:.7rem .85rem;outline:none;
+    transition:border-color .25s,box-shadow .25s;
+}
+.mc-input:focus,.mc-textarea:focus{border-color:var(--sakura);box-shadow:0 0 0 3px rgba(255,64,129,.2)}
+.mc-input::placeholder,.mc-textarea::placeholder{color:#b48da3;font-weight:600}
+.mc-input[disabled]{opacity:.55}
+
+/* safety notice blocks (ported from the live lobby) */
+.lobby-notice-block{background:oklch(0.16 0.03 340 / .6);border:1.5px solid rgba(255,183,197,.25);border-radius:13px;padding:.9rem 1rem;margin-bottom:.7rem}
+.kid-safety-box{background:linear-gradient(135deg,rgba(255,202,26,.16),rgba(255,94,94,.16));border:1.5px solid var(--warning-gold);border-radius:13px;padding:.9rem 1rem;margin-bottom:.7rem;box-shadow:0 0 14px rgba(255,202,26,.25)}
+.lobby-notice-block p,.kid-safety-box p{color:var(--foreground)}
+
+/* ============================================================
+   DRAWER
+   ============================================================ */
+.drawer-backdrop{position:fixed;inset:0;z-index:70;background:rgba(20,12,18,.62);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.drawer-backdrop.show{opacity:1;visibility:visible}
+.drawer{
+    position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(360px,92vw);
+    background:linear-gradient(180deg,oklch(0.25 0.06 340 / .98),oklch(0.16 0.04 340 / .99));
+    border-left:2px solid var(--line);
+    transform:translateX(105%);transition:transform .42s var(--ease);
+    display:flex;flex-direction:column;box-shadow:-30px 0 70px rgba(0,0,0,.5);
+}
+.drawer.show{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.2rem;border-bottom:1px solid var(--line)}
+.drawer-head .d-t{font-family:var(--font-display);font-weight:600;font-size:1.05rem}
+.drawer-head .d-t small{display:block;font-family:var(--font-pixel);font-size:.42rem;letter-spacing:.14em;color:var(--muted);margin-top:.4rem;font-weight:400}
+.drawer-x{width:34px;height:34px;border-radius:8px;border:2px solid var(--line);background:rgba(255,255,255,.05);color:var(--foreground);font-size:1rem;cursor:pointer;display:grid;place-items:center;transition:transform .2s,border-color .2s}
+.drawer-x:hover{transform:rotate(90deg);border-color:var(--sakura)}
+.drawer-body{flex:1;overflow-y:auto;padding:1rem 1.2rem 1.4rem;display:grid;align-content:start;gap:.5rem}
+.relic{
+    display:flex;align-items:center;gap:.85rem;cursor:pointer;
+    border:2px solid oklch(0.42 0.06 350 / .6);border-radius:13px;background:oklch(0.2 0.04 340 / .65);
+    padding:.75rem .9rem;text-align:left;color:var(--foreground);width:100%;
+    transition:transform .22s var(--ease),border-color .22s,background .22s,box-shadow .22s;
+}
+.relic:hover{transform:translateX(5px)}
+.relic .ri{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.relic .ri svg{width:50%;height:50%}
+.relic .rt{line-height:1.2;flex:1;min-width:0}
+.relic .rt b{font-family:var(--font-display);font-weight:600;font-size:.88rem;display:block}
+.relic .rt span{font-family:var(--font-sans);font-size:.72rem;color:var(--muted);font-weight:600;display:block;margin-top:.18rem;line-height:1.35}
+@keyframes popIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.relic .arrow{color:var(--sakura);opacity:.7;font-size:.9rem}
+.relic:hover .arrow{color:var(--sakura)}
+.relic.r-rules:hover{border-color:rgba(190,140,255,.6);box-shadow:0 8px 20px -10px rgba(190,140,255,.45)}
+.relic.r-pass:hover{border-color:rgba(77,237,226,.5);box-shadow:0 8px 20px -10px rgba(77,237,226,.4)}
+.relic.r-user:hover{border-color:rgba(255,183,197,.5);box-shadow:0 8px 20px -10px rgba(255,183,197,.45)}
+.relic.r-sign:hover{border-color:#a88395}
+.drawer-foot{padding:.9rem 1.2rem;border-top:1px solid var(--line);text-align:center}
+.drawer-foot span{font-family:var(--font-pixel);font-size:.38rem;letter-spacing:.12em;color:var(--muted)}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.mask{
+    position:fixed;inset:0;z-index:80;background:rgba(10,5,9,.7);backdrop-filter:blur(4px);
+    display:none;place-items:center;padding:1rem;overflow-y:auto;
+}
+.mask.show{display:grid}
+.modal-pane{
+    width:min(650px,100%);
+    background:linear-gradient(180deg,oklch(0.26 0.06 340 / .97),oklch(0.17 0.04 340 / .99));
+    border:2px solid oklch(0.55 0.1 350 / .9);border-radius:22px;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    animation:mIn .34s var(--ease);
+    max-height:92vh;display:flex;flex-direction:column;
+}
+@keyframes mIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.pane-head{display:flex;align-items:center;gap:.8rem;padding:1.05rem 1.3rem;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.pane-head .ph-badge{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:2px solid var(--line);flex:none}
+.pane-head .ph-badge svg{width:52%;height:52%}
+.pane-head .ph-t{flex:1;min-width:0}
+.pane-head .ph-t h3{font-family:var(--font-display);font-weight:600;font-size:1.08rem;margin:0;letter-spacing:.01em}
+.pane-head .ph-t h3 small{display:block;font-family:var(--font-pixel);font-size:.4rem;letter-spacing:.12em;color:var(--muted);margin-top:.4rem;font-weight:400}
+.pane-body{padding:1.25rem 1.3rem;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:1rem}
+.pane-foot{display:flex;gap:.6rem;justify-content:flex-end;padding:1rem 1.3rem;border-top:2px solid var(--line);flex-wrap:wrap}
+.pane-foot .mc-btn{width:auto}
+.pane-alert{display:none;font-family:var(--font-pixel);font-size:.46rem;letter-spacing:.05em;line-height:1.8;border-radius:10px;padding:.8rem 1rem;border:2px solid var(--line);margin-top:-.2rem}
+.pane-alert.warn{border-color:rgba(255,210,74,.5);background:rgba(255,210,74,.09);color:var(--gold)}
+.pane-alert.ok{border-color:rgba(46,204,113,.5);background:rgba(46,204,113,.09);color:#7bebb0}
+.pane-alert.err{border-color:rgba(255,94,94,.55);background:rgba(255,94,94,.09);color:#ff9d9d}
+.pane-alert.show{display:block;animation:popIn .3s var(--ease)}
+.mc-field{margin-bottom:.8rem}
+.mc-field label{display:block;font-family:var(--font-pixel);font-size:.42rem;letter-spacing:.1em;color:var(--muted);margin-bottom:.5rem}
+.input-hint{font-family:var(--font-pixel);font-size:.38rem;letter-spacing:.05em;color:#b48da3;margin-top:.4rem;line-height:1.9}
+/* gate (beta mock) */
+.gate-pane{width:min(520px,100%);border-radius:22px;text-align:center;padding:2.4rem 2rem;position:relative;overflow:hidden;border-color:rgba(255,215,0,.55)}
+.gate-pane::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 70% at 50% 0%,rgba(255,215,0,.14),transparent 70%)}
+.gate-pane .gate-seal{width:76px;height:76px;margin:0 auto 1.2rem;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,rgba(255,215,0,.2),oklch(0.16 0.04 340) 70%);border:2px solid rgba(255,215,0,.55);position:relative;animation:sealPulse 2.6s ease-in-out infinite}
+.gate-pane .gate-seal::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(255,215,0,.5);animation:spin 18s linear infinite}
+.gate-pane .gate-seal svg{width:44%;height:44%}
+@keyframes sealPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,215,0,.25)}50%{box-shadow:0 0 0 14px rgba(255,215,0,0)}}
+.gate-pane h3{font-family:var(--font-display);font-weight:600;font-size:1.3rem;margin:0 0 .7rem}
+.gate-pane p{color:var(--muted);font-weight:600;font-size:.93rem;line-height:1.7;margin:0 auto;max-width:40ch}
+.gate-pane .gate-note{font-family:var(--font-pixel);font-size:.4rem;letter-spacing:.08em;color:var(--gold);margin-top:1.3rem;line-height:1.9}
+.gate-pane .mc-btn{width:100%;margin-top:1.5rem}
+
+/* notice overlay */
+.notice-overlay{position:fixed;inset:0;z-index:90;background:rgba(10,5,9,.82);backdrop-filter:blur(6px);display:none;place-items:center;padding:1rem}
+.notice-overlay.show{display:grid}
+.notice-card{
+    width:min(600px,100%);border:2px solid rgba(255,215,0,.45);border-radius:24px;
+    background:linear-gradient(180deg,oklch(0.3 0.07 350 / .98),oklch(0.18 0.04 340 / .99));
+    padding:2rem;position:relative;overflow:hidden;text-align:center;animation:mIn .4s var(--ease);
+    box-shadow:0 30px 90px -20px rgba(0,0,0,.8),0 0 60px -30px rgba(255,215,0,.5);
+}
+.notice-card .nc-badge{margin:0 auto 1rem;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:rgba(255,215,0,.1);border:2px solid rgba(255,215,0,.45)}
+.notice-card .nc-badge svg{width:50%;height:50%}
+.notice-card .e{font-family:var(--font-pixel);font-size:.46rem;letter-spacing:.22em;color:var(--gold)}
+.notice-card h3{font-family:var(--font-display);font-weight:600;font-size:1.5rem;margin:.9rem 0 .6rem;line-height:1.25}
+.notice-card p{color:var(--muted);font-weight:600;line-height:1.75;font-size:.94rem;margin:0 auto;max-width:46ch}
+.notice-card .nc-foot{margin-top:1.6rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.notice-card .mc-btn{width:auto}
+
+/* toast */
+.toast-host{position:fixed;bottom:1.3rem;left:50%;transform:translateX(-50%);z-index:120;display:grid;gap:.5rem;width:min(460px,92vw)}
+.toast{
+    display:flex;align-items:center;gap:.7rem;padding:.85rem 1.1rem;border-radius:12px;
+    background:oklch(0.24 0.05 340 / .96);border:2px solid var(--line);font-family:var(--font-sans);font-weight:700;font-size:.82rem;color:var(--foreground);
+    box-shadow:0 16px 40px -10px rgba(0,0,0,.6);animation:tIn .35s var(--ease);line-height:1.35;
+}
+.toast .tdot{width:8px;height:8px;border-radius:50%;flex:none;background:#ffb7c5;box-shadow:0 0 10px 2px rgba(255,64,129,.5)}
+.toast.gold .tdot{background:var(--gold);box-shadow:0 0 10px 2px rgba(255,215,0,.5)}
+.toast.teal .tdot{background:var(--diamond);box-shadow:0 0 10px 2px rgba(77,237,226,.5)}
+@keyframes tIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.toast.out{animation:tOut .3s forwards}
+@keyframes tOut{to{opacity:0;transform:translateY(10px) scale(.97)}}
+
+/* unified mobile rotate gate (mirrors the live lobby & every other page) */
+#rotatePromptOverlay{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;background:rgba(14,6,12,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center}
+#rotatePromptOverlay .font-pixel{font-family:var(--font-pixel)}
+#rotatePromptOverlay .text-sakura{color:var(--sakura)}
+.rotate-phone-animation{width:60px;height:60px;margin-bottom:1.5rem;animation:rotateDevice 2.4s ease-in-out infinite alternate}
+@keyframes rotateDevice{0%,40%{transform:rotate(0deg)}70%,100%{transform:rotate(90deg)}}
+@media (max-width:1024px) and (orientation:portrait){#rotatePromptOverlay{display:flex!important}}
+
+/* footer — mirrors the live lobby's site footer exactly */
+.site-footer-note{
+    border-top:1px solid rgba(255,255,255,.08);
+    margin:1.5rem auto 0;width:calc(100% - 2.4rem);max-width:1200px;
+    padding-top:1rem;text-align:center;
+}
+
+/* responsive */
+@media(max-width:960px){
+    .trials{grid-template-columns:repeat(3,1fr)}
+    .action-pedestal{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+    .arena{gap:.6rem;padding:0 .6rem .4rem}
+    .mode-rail{width:112px}
+    .rack .rack-btn.about,.rack .rack-btn.forcase{display:none}
+    .action-pedestal{grid-template-columns:1fr}
+}
+@media(max-width:640px),(max-height:600px){
+    .pixelary-studio-canvas{padding:6px 10px;gap:.6rem}
+    .pixelary-studio-canvas .brush{font-size:1.9rem}
+    .pix-canvas{grid-template-columns:repeat(11,8px);grid-auto-rows:8px;padding:4px}
+    .pix-canvas i{width:8px;height:8px}
+}
+@media(max-height:780px){
+    .nav-sub{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO BACKGROUND — the garden's own photo ============ -->
+<img src="assets/sakura-8.jpg" alt="" class="hero-bg" onerror="this.src='assets/sakura-3.jpg'">
+<div class="hero-overlay"></div>
+<div class="sakura-veil"></div>
+<canvas id="skyCanvas"></canvas>
+
+<div class="butterfly left" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none">
+    <defs>
+      <linearGradient id="bwl" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffd3de"/><stop offset="1" stop-color="#ff4081"/>
+      </linearGradient>
+    </defs>
+    <path d="M12 12 C9 7 4 6 2 9 C0.5 11.5 3 15 12 12 Z" fill="url(#bwl)"/>
+    <path d="M12 12 C15 7 20 6 22 9 C23.5 11.5 21 15 12 12 Z" fill="url(#bwl)"/>
+    <path d="M12 12 C9 17 4 18 2 15 C0.5 12.5 3 9 12 12 Z" fill="url(#bwl)" opacity=".7"/>
+    <path d="M12 12 C15 17 20 18 22 15 C23.5 12.5 21 9 12 12 Z" fill="url(#bwl)" opacity=".7"/>
+    <circle cx="12" cy="12" r="1.6" fill="#fbe7ee"/>
+  </svg>
+</div>
+<div class="butterfly right" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none">
+    <defs>
+      <linearGradient id="bwr" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe7ee" stop-opacity="0"/><stop offset="1" stop-color="#a563ff"/>
+      </linearGradient>
+    </defs>
+    <path d="M12 12 C9 7 4 6 2 9 C0.5 11.5 3 15 12 12 Z" fill="url(#bwr)"/>
+    <path d="M12 12 C15 7 20 6 22 9 C23.5 11.5 21 15 12 12 Z" fill="url(#bwr)"/>
+    <path d="M12 12 C9 17 4 18 2 15 C0.5 12.5 3 9 12 12 Z" fill="url(#bwr)" opacity=".7"/>
+    <path d="M12 12 C15 17 20 18 22 15 C23.5 12.5 21 9 12 12 Z" fill="url(#bwr)" opacity=".7"/>
+    <circle cx="12" cy="12" r="1.6" fill="#fbe7ee"/>
+  </svg>
+</div>
+
+<!-- ============ THE WAYPOST ============ -->
+<header class="topnav">
+  <div class="nav-sign">
+    <div class="crest-word">Mrivia<span class="crest-petal"></span></div>
+    <div class="nav-sub">GARDEN LOBBY</div>
+  </div>
+  <div class="command-spacer"></div>
+
+  <nav class="rack tray">
+    <div class="traveler">
+      <span class="portrait">M</span>
+      <span class="who"><b>Traveler</b><span>WANDERER</span></span>
+      <span class="status-dot"></span>
+    </div>
+    <button class="rack-btn menu" id="menuBtn" onclick="openDrawer()">
+      <span>☰ Menu</span>
+    </button>
+  </nav>
+</header>
+
+<!-- ============ ARENA : MODE RAIL BESIDE THE CODEX THEATER ============ -->
+<main class="arena">
+  <!-- LEFT : THE MODE RAIL — five compact trial tokens -->
+  <aside class="mode-rail">
+    <div class="rail-cap"><span class="rail-dot"></span>MODES</div>
+    <div class="rail-slabs" id="trials"></div>
+  </aside>
+
+  <!-- RIGHT : THE THEATER -->
+  <div class="theater-stage-card">
+    <div class="stage-head">
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <span class="mode-badge" id="modeRulesBadge">—</span>
+          </div>
+    </div>
+
+    <!-- LIVING STAGE -->
+    <div class="stage-living" id="stageLiving"></div>
+
+    <!-- NARRATIVE — EXTENDED EXPLANATION -->
+    <div class="scene-narrative-box">
+      </div>
+
+    <!-- ACTION PEDESTAL -->
+    <div class="action-pedestal">
+      <div>
+        <button class="mc-btn diamond" id="queueBtn" onclick="joinMatchmaking()">Matchmaking Queue</button>
+        <span class="action-caption" id="beeQueue"></span>
+      </div>
+      <div>
+        <button class="mc-btn stone" id="soloBtn" onclick="openSoloGate()">Solo Practice (Coming Soon)</button>
+        <span class="action-caption" id="beeSolo"></span>
+      </div>
+    </div>
+
+    <div class="d-flex-2">
+      <button class="mc-btn lapis btn-auto" onclick="generateCustomRoom()">Create Private Room</button>
+      <button class="mc-btn gold btn-auto" onclick="toggleJoin()">Join Room Code</button>
+    </div>
+
+    <div id="joinBox" style="display:none">
+      <label>ENTER ACTIVE ROOM CODE:</label>
+      <div class="join-inline">
+        <input type="text" class="mc-input text-uppercase" id="roomCodeInput" placeholder="e.g., SAKURA-71" maxlength="12" autocomplete="off">
+        <button class="mc-btn sakura btn-auto" onclick="connectToCustomRoom()">Connect</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer-note pb-2">
+    <p class="text-white-50 small mb-1" style="font-size: 0.65rem; letter-spacing: 0.04em;">
+        NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+    </p>
+    </footer>
+
+<!-- ============ COMMAND DRAWER ============ -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-label="Command menu">
+  <div class="drawer-head">
+    <div class="d-t">Command Rack<small>EVERYTHING FOR YOUR JOURNEY</small></div>
+    <button class="drawer-x" onclick="closeDrawer()" aria-label="Close menu">✕</button>
+  </div>
+  <div class="drawer-body">
+
+    <button class="relic r-pass" onclick="openPassModal()">
+      <span class="ri"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2.5" stroke="#4dede2" stroke-width="1.7" fill="rgba(77,237,226,.08)"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#4dede2" stroke-width="1.7"/><circle cx="12" cy="15.5" r="1.4" fill="#4dede2"/><path d="M12 15.5V17" stroke="#4dede2" stroke-width="1.6"/></svg></span>
+      <span class="rt"><b>Change Password</b><span>Lock your vault again</span></span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="relic r-user" onclick="openUserModal()">
+      <span class="ri"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="4" stroke="#ffb7c5" stroke-width="1.7" fill="rgba(255,183,197,.1)"/><path d="M5 20c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5" stroke="#ffb7c5" stroke-width="1.7" fill="none"/></svg></span>
+      <span class="rt"><b>Change Username</b><span>Rename your waypoint</span></span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="relic r-rules" onclick="switchLobby('classic')">
+      <span class="ri"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-5 8 5v11" stroke="#be8cff" stroke-width="1.7" fill="rgba(190,140,255,.08)"/><path d="M9 20v-6h6v6" stroke="#be8cff" stroke-width="1.7" fill="none"/></svg></span>
+      <span class="rt"><b>Switch to Classic Lobby</b><span>Return to the original hall</span></span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="relic r-sign" onclick="signOut()">
+      <span class="ri"><svg viewBox="0 0 24 24" fill="none"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8" stroke="#ffb7c5" stroke-width="1.7" fill="none"/><path d="M10 12h11m0 0-3.5-3.5M21 12l-3.5 3.5" stroke="#ffb7c5" stroke-width="1.7"/></svg></span>
+      <span class="rt"><b>Sign Out</b><span>Return to the front gate</span></span>
+      <span class="arrow">›</span>
+    </button>
+
+  </div>
+  <div class="drawer-foot"><span>MRIVIA BLOOM · THE LOBBY · BUILD C.02</span></div>
+</aside>
+
+<!-- ============ CHANGE PASSWORD ============ -->
+<div class="mask" id="passModal">
+  <div class="modal-pane">
+    <div class="pane-head">
+      <span class="ph-badge"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2.5" stroke="#4dede2" stroke-width="1.7" fill="rgba(77,237,226,.08)"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#4dede2" stroke-width="1.7"/><circle cx="12" cy="15.5" r="1.4" fill="#4dede2"/></svg></span>
+      <div class="ph-t"><h3>Change Password<small>THE VAULT KEEPS YOUR DROP-SECRET</small></h3></div>
+    </div>
+    <div class="pane-body">
+      <div class="pane-alert" id="passAlert"></div>
+      <div class="mc-field"><label>NEW PASSWORD</label><input type="password" class="mc-input" id="newPassInput" placeholder="At least 3 characters..." autocomplete="new-password"></div>
+      <div class="mc-field"><label>CONFIRM IT</label><input type="password" class="mc-input" id="confPassInput" placeholder="Say it twice so it stays true..." autocomplete="new-password"></div>
+      <div class="input-hint">MINIMUM 3 CHARACTERS. YOUR DROP-SECRET STAYS IN THE VAULT.</div>
+    </div>
+    <div class="pane-foot">
+      <button class="mc-btn stone" onclick="closeModal('passModal')">Cancel</button>
+      <button class="mc-btn sakura" onclick="savePassword()">Save Password ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHANGE USERNAME ============ -->
+<div class="mask" id="userModal">
+  <div class="modal-pane">
+    <div class="pane-head">
+      <span class="ph-badge"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="4" stroke="#ffb7c5" stroke-width="1.7" fill="rgba(255,183,197,.1)"/><path d="M5 20c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5" stroke="#ffb7c5" stroke-width="1.7" fill="none"/></svg></span>
+      <div class="ph-t"><h3>Change Username<small>RENAME YOUR WAYPOINT</small></h3></div>
+    </div>
+    <div class="pane-body">
+      <div class="pane-alert" id="userAlert"></div>
+      <div class="mc-field"><label>CURRENT NAME</label><input type="text" class="mc-input" id="curNameInput" value="Traveler" disabled></div>
+      <div class="mc-field"><label>NEW NAME</label><input type="text" class="mc-input" id="newNameInput" placeholder="3–16 letters, must stay pure..." maxlength="16" autocomplete="off"></div>
+      <div class="input-hint">ALLOWED: A–Z, a–z, 0–9, SPACE &amp; UNDERSCORE ONLY. 3–16 CHARS.</div>
+    </div>
+    <div class="pane-foot">
+      <button class="mc-btn stone" onclick="closeModal('userModal')">Cancel</button>
+      <button class="mc-btn sakura" onclick="saveUsername()">Save Username ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GATE (beta mock) ============ -->
+<div class="mask" id="gateModal">
+  <div class="modal-pane gate-pane">
+    <div class="gate-seal"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 20 8v8l-8 6-8-6V8Z" stroke="#ffd700" stroke-width="1.7" fill="rgba(255,215,0,.12)"/><path d="m8 12 3 3 5-6" stroke="#ffd700" stroke-width="1.9"/></svg></div>
+    <h3 id="gateTitle">The gate is being prepared</h3>
+    <p id="gateText">The path beyond this handle is nearly laid. Pick a trial, live its scene, and when the keeper lights the bridge, this button opens straight into the realm.</p>
+    <div class="gate-note" id="gateNote">THE KEEPER SEES YOUR EAGER TAP</div>
+    <button class="mc-btn gold" onclick="closeModal('gateModal')">Back to the Lobby</button>
+  </div>
+</div>
+
+<!-- ============ NOTICE ON LOAD ============ -->
+<div class="notice-overlay" id="noticeOverlay">
+  <div class="notice-card">
+    <div class="nc-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 14.5 9 21 9.6 16 14l1.4 6.3L12 17l-5.4 3.3L8 14 3 9.6 9.5 9Z" stroke="#ffd700" stroke-width="1.6" fill="rgba(255,215,0,.14)"/></svg></div>
+    <div class="e">A WORD FROM THE KEEPER</div>
+    <h3>The garden gate swings open</h3>
+    <p>The Mrivia lobby has been re-grown branch by branch. Every slab holds its own living scene and its full story. Wander the trials, pick your flower — the live bridge is being laid beyond.</p>
+    <div class="nc-foot"><button class="mc-btn gold" onclick="dismissNotice()">Enter the Lobby 🌸</button></div>
+  </div>
+</div>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast-host" id="toastHost"></div>
+
+<!-- ============ MOBILE ROTATE GATE (unified with the rest of Mrivia) ============ -->
+<div id="rotatePromptOverlay">
+  <svg class="rotate-phone-animation" viewBox="0 0 24 24" fill="none" stroke="var(--sakura)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+    <path d="M12 18h.01"/>
+  </svg>
+  <span class="font-pixel text-sakura small d-block mb-2">🌸 LANDSCAPE MODE REQUIRED 🌸</span>
+  <h2 class="fs-4 fw-bold text-white mb-2" style="font-family:var(--font-display)">Please Rotate Your Device</h2>
+  <p class="text-white-50 small mb-0" style="max-width:320px;font-family:var(--font-sans)">Mrivia is designed for a horizontal screen. Turn your phone sideways to enter the lobby arena!</p>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+/* ============================================================
+   MRIVIA BLOOM — trial lobby logic (wired to the live garden)
+   ============================================================ */
+const MODES = {
+  classic:{
+    accent:'#4dede2', shadow:'rgba(77,237,226,.45)', accentGlow:'rgba(77,237,226,.22)',
+    name:'Classic', badge:'6 PLAYERS MAX', cat:'TRIAL SHOWCASE',
+    tale:'Classic: Compete against other players to guess the Minecraft item name first!',
+    traits:[
+      ['Guess the hidden treasure first','The secret item\'s slots open letter by letter. Only quick eyes crown a champion.'],
+      ['Every correct letter buys more time','Each find widens the window; every wrong one teaches the whole room.'],
+      ['One winner, friendly rematch','Fresh sets, random picks, and the table reshuffles for another round.']
+    ],
+    steps:[
+      'The vault seals a secret item behind a row of empty slots.',
+      'Letters are revealed one by one as the crowd holds its breath.',
+      'Type one full guess. The first correct answer calls the round.',
+      'Win count up — then the shroud picks a brand new treasure.'
+    ],
+    queue:'Compete live against other real-time players.',
+    solo:'Solo practice mode for this game is coming soon!',
+    demo:'classic'
+  },
+  pixelary:{
+    accent:'#ff4081', shadow:'rgba(255,64,129,.45)', accentGlow:'rgba(255,64,129,.22)',
+    name:'Pixelary', badge:'1 ARTIST + 3 GUESSERS', cat:'LIVE CANVAS',
+    tale:'Pixelary: Draw the item on screen and guess what other players are sketching.',
+    traits:[
+      ['One of you draws, the rest chase the word','Every stroke is a clue and every pause is a tease on the shared canvas.'],
+      ['A letter may be coaxed from the artist','The room stalls? The artist may tip one slot open to help it along.'],
+      ['Pure, cute images only','No real creatures, no gore — the garden keeps its drawings wholesome.'],
+      ['The round bell rings, blades flip','Artist and guessers trade seats each round, so everybody tastes the paint.']
+    ],
+    steps:[
+      'A secret word is handed to the hidden artist.',
+      'Everyone watches the canvas bloom, stroke by stroke.',
+      'A letter may be coaxed out when the room stalls.',
+      'First full guess wins — then the artist passes the brush.'
+    ],
+    queue:'Compete live against other real-time players.',
+    solo:'Solo practice mode for this game is coming soon!',
+    demo:'pixelary'
+  },
+  recipe:{
+    accent:'#ffd700', shadow:'rgba(255,215,0,.45)', accentGlow:'rgba(255,215,0,.2)',
+    name:'Recipe', badge:'3×3 WORKBENCH', cat:'BLUEPRINT FORGE',
+    tale:'Recipe Guess: Analyze the ingredients shown and guess the resulting crafted item.',
+    traits:[
+      ['Nine pockets, one blueprint','Ingredient icons drop into the grid one pocket at a time — shape the craft as a team.'],
+      ['Cooperate to name the craft','Whisper between turns and call out the item before the last pocket lands.'],
+      ['Wrong guesses reveal more','A bad call burns a nearby pocket open. Every reveal sharpens the picture.'],
+      ['Together, until the anvil rings','A chilled twist: this trial smells like teamwork, not blood sport.']
+    ],
+    steps:[
+      'The scenario sets a mystery item to craft.',
+      'Pockets of the 3×3 grid reveal glowing ingredients.',
+      'Talk it out — name the item before the final pocket.',
+      'Score as a table, then the next blueprint shuffles in.'
+    ],
+    queue:'Compete live against other real-time players.',
+    solo:'Solo practice mode for this game is coming soon!',
+    demo:'recipe'
+  },
+  minele:{
+    accent:'#2ecc71', shadow:'rgba(46,204,113,.45)', accentGlow:'rgba(46,204,113,.2)',
+    name:'Minele', badge:'SOLO & RACE', cat:'THE TENDER CIPHER',
+    tale:'Minele: Test your knowledge in this puzzle to guess the mystery word in limited attempts.',
+    traits:[
+      ['No timer, no rush, just letters','Minele moves at your own pace — the gentle sibling of the word family.'],
+      ['Green, gold, and grey sing the truth','Each tile confesses: right spot, somewhere close, or not at all.'],
+      ['One daily path, endless replay','A kind word pool offers quiet puzzles whenever the day feels heavy.'],
+      ['Truly full solo play','The only trial where solo is home — a perfect first flower for new friends.']
+    ],
+    steps:[
+      'A secret five-letter word hides in the column.',
+      'Guess with any word; tiles answer in honest colors.',
+      'Green locks in, gold comes close, grey lets go.',
+      'Find the word in quiet triumph — then breathe and go again.'
+    ],
+    queue:'Compete live against other real-time players.',
+    solo:'Play casual Wordle at your own pace with no timer.',
+    demo:'minele'
+  },
+  szc:{
+    accent:'#ff914d', shadow:'rgba(255,145,77,.45)', accentGlow:'rgba(255,145,77,.22)',
+    name:'SZC Duel', badge:'1V1 MOB DUEL', cat:'TRI-MOB PREDICTION',
+    tale:'SZC Duel: Real-time 1v1 Rock-Paper-Scissors! Skeleton beats Creeper, Creeper beats Zombie, Zombie beats Skeleton.',
+    traits:[
+      ['Skeleton, Creeper, Zombie — forever cycling','One beats the other in a tight, honest loop. Guess the order, claim the round.'],
+      ['No decks, no cards, pure mind tricks','Read your rival while they read you. Rock-paper-feathers.'],
+      ['Best of three, crown to the thinker','First to three wins is the whole contract — nothing hidden, nothing stacked.'],
+      ['A training bot sharpens your instinct','Solo practice against a steady, sport-spirited bot while you warm up.']
+    ],
+    steps:[
+      'Read your rival, then pick one of the three mobs.',
+      'The stronger mob flips the point.',
+      'Second flip, third flip — adapt or lose the rhythm.',
+      'Best of three decides the smarter hunter.'
+    ],
+    queue:'Compete live against other real-time players.',
+    solo:'Battle against the training bot at your own pace!',
+    demo:'szc'
+  }
+};
+
+const PIXEL_ART = [
+  '...DD.DD...',
+  '...DD.DD...',
+  '...DD.DD...',
+  '.GGGGGGGGG.',
+  'GGGGGGGGGGG',
+  'GGGGGGGGGGG',
+  'GG.GGGGG.GG',
+  'GGG.GGG.GGG',
+  'GGGGG.GGGGG'
+];
+const PIXEL_PAL = {G:'#77b255',D:'#1b2219'};
+
+const RECIPE_SCENE = {
+  label:'DIAMOND PICKAXE',
+  slots:{0:'recipe_data/DIAMOND.png',1:'recipe_data/DIAMOND.png',2:'recipe_data/DIAMOND.png',4:'recipe_data/STICK.png',7:'recipe_data/STICK.png'}
+};
+
+/* ---------- helpers & shared state ---------- */
+const $ = (id) => document.getElementById(id);
+const APP = 'mrivia_bloom_';
+const MODE_MAP = { classic:0, pixelary:1, recipe:2, minele:3, szc:4 };
+let globalUsername = '';
+
+function escapeHtml(str){
+  return String(str == null ? '' : str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function balloon(msg, kind){
+  const t = document.createElement('div');
+  t.className = 'toast ' + (kind||'');
+  t.innerHTML = '<span class="tdot"></span>' + escapeHtml(msg);
+  $('toastHost').appendChild(t);
+  setTimeout(()=>{ t.classList.add('out'); setTimeout(()=>t.remove(), 320); }, 3200);
+}
+function openModal(id){ $(id).classList.add('show'); }
+function closeModal(id){ $(id).classList.remove('show'); }
+
+/* ---------- sky canvas: petals + fireflies ---------- */
+function startSky(){
+  const cv = $('skyCanvas'); const ctx = cv.getContext('2d');
+  let PW = 0, PH = 0, raf = 0;
+  let parts = [];
+  const MAX_PARTS = 150;
+  const density = () => Math.min(MAX_PARTS, Math.max(14, Math.round((PW*PH)/30000)));
+  const spawn = (n) => {
+    for(let i=0;i<n;i++){
+      parts.push({
+        x: Math.random()*PW, y: Math.random()*PH,
+        r: 1.6 + Math.random()*2.6,
+        vx: -.18 - Math.random()*.5, vy: .18 + Math.random()*.55,
+        sway: Math.random()*Math.PI*2, dr: .02 + Math.random()*.03,
+        kind: Math.random() < .28 ? 'fly' : 'petal',
+        c: Math.random()<.5 ? '#ffc7d6' : '#ff9dbb'
+      });
+    }
+  };
+  const resize = () => {
+    const dpr = window.devicePixelRatio || 1;
+    const nextPW = Math.round(innerWidth*dpr), nextPH = Math.round(innerHeight*dpr);
+    if(PW > 0 && PH > 0){
+      const sx = nextPW / PW, sy = nextPH / PH;
+      for(const p of parts){ p.x *= sx; p.y *= sy; }
+    }
+    PW = nextPW; PH = nextPH;
+    cv.width = PW; cv.height = PH;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    ctx.setTransform(1,0,0,1,0,0);
+    if(!parts.length){ spawn(density()); return; }
+    const want = density();
+    if(want > parts.length) spawn(want - parts.length);
+    else if(want < parts.length) parts.length = want;
+  };
+  const frame = () => {
+    ctx.clearRect(0,0,PW,PH);
+    for(const p of parts){
+      p.sway += p.dr;
+      p.x += p.vx + Math.cos(p.sway)*.4;
+      p.y += p.vy;
+      if(p.y > PH+10){ p.y = -10; p.x = Math.random()*PW; }
+      if(p.x < -10){ p.x = PW+10; }
+      const sz = p.r;
+      if(p.kind === 'fly'){
+        ctx.save(); ctx.globalAlpha = .5 + Math.sin(p.sway*2)*.35;
+        ctx.shadowColor = '#ffe9a8'; ctx.shadowBlur = 8; ctx.fillStyle = '#ffe7a3';
+        ctx.beginPath(); ctx.arc(p.x, p.y, sz*.7, 0, 7); ctx.fill(); ctx.restore();
+      } else {
+        ctx.save(); ctx.globalAlpha = .75; ctx.translate(p.x, p.y); ctx.rotate(Math.sin(p.sway)*.9);
+        ctx.shadowColor = '#ff9dbb'; ctx.shadowBlur = 6; ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.ellipse(0,0,sz,sz*.55,0,0,7); ctx.fill(); ctx.restore();
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  const play = () => { if(!raf) raf = requestAnimationFrame(frame); };
+  const pause = () => { if(raf){ cancelAnimationFrame(raf); raf = 0; } };
+  resize(); addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => { if(document.hidden){ pause(); } else { play(); } });
+  play();
+}
+
+/* ---------- slab selection & codex ---------- */
+function selectMode(mode){
+  const m = MODES[mode];
+  const r = document.documentElement.style;
+  r.setProperty('--accent', m.accent);
+  r.setProperty('--accent-shadow', m.shadow);
+  document.querySelectorAll('.trial-slab').forEach(w => w.classList.toggle('active', w.dataset.mode === mode));
+
+  const theater = document.querySelector('.theater-stage-card');
+  theater.style.borderColor = m.accent;
+
+  $('modeRulesBadge').textContent = m.badge;
+  $('modeRulesBadge').style.color = m.accent;
+  $('modeNarrativeText').innerHTML = m.tale;
+
+  $('beeQueue').textContent = m.queue;
+  $('beeSolo').textContent = m.solo;
+  sessionStorage.setItem('selectedGameMode', mode);
+
+  const solo = (mode === 'minele' || mode === 'szc');
+  const sb = $('soloBtn');
+  sb.disabled = !solo;
+  sb.className = 'mc-btn ' + (solo ? 'emerald' : 'stone');
+  sb.textContent = solo ? (mode === 'minele' ? 'Solo Minele Practice' : 'Solo SZC Practice') : 'Solo Practice (Coming Soon)';
+
+  renderDemo(mode, m.accent);
+
+  const stage = $('stageLiving');
+  stage.classList.remove('sweep');
+  void stage.offsetWidth;
+  stage.classList.add('sweep');
+}
+
+/* ---------- living scenes (the visual explanation) ---------- */
+let demoHandle = null;
+function renderDemo(mode, accent){
+  const box = $('stageLiving');
+  if(demoHandle){ clearInterval(demoHandle); demoHandle = null; }
+
+  if(mode === 'classic'){
+    const seq = 'DIAMOND';
+    let n = 2;
+    let html = '<div class="classic-runic-slots">';
+    for(let i=0;i<seq.length;i++){
+      if(i === 2 || i === 4){ html += '<div class="blank">_</div>'; }
+      else {
+        html += '<div class="rune" data-i="' + i + '">_<span class="glyph">' + seq[i] + '</span></div>';
+      }
+    }
+    html += '</div>';
+    box.innerHTML = html;
+    const runes = Array.from(box.querySelectorAll('.rune'));
+    const mk = () => {
+      runes.forEach(el => {
+        el.classList.toggle('show', Number(el.getAttribute('data-i')) < n);
+      });
+      n = (n + 1) % seq.length;
+      if(n < 2){ n = 2; }
+    };
+    mk(); demoHandle = setInterval(mk, 1300);
+  } else if(mode === 'pixelary'){
+    let reveal = 1;
+    const mk = () => {
+      let cells = '';
+      for(let y=0;y<PIXEL_ART.length;y++){
+        const line = PIXEL_ART[y];
+        for(let x=0;x<line.length;x++){
+          const lit = y < reveal;
+          const color = PIXEL_PAL[line[x]];
+          cells += '<i class="' + (lit ? 'on' : '') + '"' + (lit ? ' style="background:' + color + '"' : '') + '></i>';
+        }
+      }
+      box.innerHTML = '<div class="pixelary-studio-canvas"><span class="brush">🖌️</span>' +
+        '<div><div class="studio-row"><span class="studio-tag">LIVE CANVAS</span>' +
+        '<span class="pal-dot" style="background:#77b255"></span><span class="pal-dot" style="background:#1b2219"></span><span class="pal-dot" style="background:#4dede2"></span></div>' +
+        '<div class="pix-canvas">' + cells + '</div></div></div>';
+      reveal++;
+      if(reveal > PIXEL_ART.length){ reveal = 1; }
+    };
+    mk(); demoHandle = setInterval(mk, 110);
+  } else if(mode === 'recipe'){
+    const slotKeys = [0,1,2,4,7];
+    let n = 0;
+    const mk = () => {
+      let html = '<div class="recipe-crafting-panel"><div class="recipe-crafting-grid">';
+      for(let i=0;i<9;i++){
+        const src = RECIPE_SCENE.slots[i];
+        const on = src && slotKeys.indexOf(i) < n;
+        html += '<div class="slot' + (on ? ' on' : '') + '">' + (on ? '<img src="' + src + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</div>';
+      }
+      const done = n >= slotKeys.length;
+      html += '</div><div class="craft-side"><div class="craft-arrow">→</div>' +
+        '<div class="craft-label">' + (done ? RECIPE_SCENE.label + ' ASSEMBLED' : 'REVEALING THE PATTERN…') + '</div></div></div>';
+      box.innerHTML = html;
+      n = (n > slotKeys.length) ? 0 : n + 1;
+    };
+    mk(); demoHandle = setInterval(mk, 700);
+  } else if(mode === 'minele'){
+    const tiles = [['S','g'],['W','g'],['O','y'],['R','n'],['D','g']];
+    box.innerHTML = '<div class="wordle-isometric-row">' +
+      tiles.map((t,i) => '<div class="tile ' + t[1] + '" style="animation-delay:' + (i*0.1) + 's">' + t[0] + '</div>').join('') +
+      '</div>';
+  } else if(mode === 'szc'){
+    box.innerHTML = '<div class="szc-battle-triangle">' +
+      '<img src="assets/Skeleton_face.png" class="szc-mob-head" title="Skeleton beats Creeper" style="animation-delay:0s" onerror="this.style.display=\'none\'">' +
+      '<span class="szc-vs">⚔️</span>' +
+      '<img src="assets/Creeper_face_1.png" class="szc-mob-head" title="Creeper beats Zombie" style="animation-delay:.35s" onerror="this.style.display=\'none\'">' +
+      '<span class="szc-vs">⚔️</span>' +
+      '<img src="assets/Zombie_face.png" class="szc-mob-head" title="Zombie beats Skeleton" style="animation-delay:.7s" onerror="this.style.display=\'none\'">' +
+      '</div>';
+  } else {
+    box.innerHTML = '<div style="text-align:center;color:var(--muted);font-weight:600">Stage loading…</div>';
+  }
+}
+
+/* ---------- slabs render ---------- */
+const SLAB_ICONS = {
+  classic:'<svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
+  pixelary:'<svg viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
+  recipe:'<svg viewBox="0 0 24 24"><path d="m12 3-1.91 5.83a2 2 0 0 1-1.27 1.27L3 12l5.83 1.91a2 2 0 0 1 1.27 1.27L12 21l1.91-5.83a2 2 0 0 1 1.27-1.27L21 12l-5.83-1.91a2 2 0 0 1-1.27-1.27L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>',
+  minele:'<svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>',
+  szc:'<span class="szc-icon-trio"><img src="assets/Skeleton_face.png" alt="" onerror="this.style.visibility=\'hidden\'"><span class="trow"><img src="assets/Creeper_face_1.png" alt="" onerror="this.style.visibility=\'hidden\'"><img src="assets/Zombie_face.png" alt="" onerror="this.style.visibility=\'hidden\'"></span></span>'
+};
+function renderSlabs(){
+  const holder = $('trials');
+  holder.innerHTML = Object.keys(MODES).map(k => {
+    const m = MODES[k];
+    return '<div class="trial-slab" data-mode="' + k + '" onclick="selectMode(\'' + k + '\')" role="button" tabindex="0" style="--accent:' + m.accent + ';--accent-glow:' + m.accentGlow + ';--accent-shadow:' + m.shadow + '">' +
+      '<div class="ins"><div class="slab-icon-pedestal">' + SLAB_ICONS[k] + '</div>' +
+      '<p class="slab-title">' + m.name + '</p></div></div>';
+  }).join('');
+}
+
+/* ---------- account actions (live) ---------- */
+function openPassModal(){
+  closeDrawer();
+  $('newPassInput').value = ''; $('confPassInput').value = '';
+  $('passAlert').className = 'pane-alert';
+  openModal('passModal');
+}
+function openUserModal(){
+  closeDrawer();
+  $('curNameInput').value = globalUsername || '';
+  $('newNameInput').value = '';
+  $('userAlert').className = 'pane-alert';
+  openModal('userModal');
+}
+async function savePassword(){
+  const a = $('newPassInput').value.trim(), b = $('confPassInput').value.trim();
+  const al = $('passAlert');
+  if(!a || !b){ al.className = 'pane-alert err show'; al.textContent = 'BOTH FIELDS MUST BE FILLED.'; return; }
+  if(a.length < 3){ al.className = 'pane-alert err show'; al.textContent = 'NEW SECRET MUST BE AT LEAST 3 CHARACTERS.'; return; }
+  if(a !== b){ al.className = 'pane-alert err show'; al.textContent = 'THE TWO COPIES DON\'T MATCH.'; return; }
+  try {
+    const res = await fetch('/api/user/change-password', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ newPassword: a })
+    });
+    const data = await res.json();
+    if(res.ok && data.success){
+      al.className = 'pane-alert ok show'; al.textContent = (data.message || 'Vault secret accepted.').toUpperCase();
+      $('newPassInput').value = ''; $('confPassInput').value = '';
+      balloon('Vault secret updated 🌸','teal');
+      setTimeout(()=>closeModal('passModal'), 1500);
+    } else {
+      al.className = 'pane-alert err show'; al.textContent = (data.error || 'Could not update password.').toUpperCase();
+    }
+  } catch(e){ al.className = 'pane-alert err show'; al.textContent = 'NETWORK ERROR UPDATING PASSWORD.'; }
+}
+async function saveUsername(){
+  const v = $('newNameInput').value.trim();
+  const al = $('userAlert');
+  if(!/^[A-Za-z0-9_ ]{3,16}$/.test(v)){ al.className = 'pane-alert err show'; al.textContent = 'USE 3–16 LETTERS, NUMBERS, SPACES OR UNDERSCORES ONLY.'; return; }
+  try {
+    const res = await fetch('/api/user/change-username', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ newUsername: v })
+    });
+    const data = await res.json();
+    if(res.ok && data.success){
+      al.className = 'pane-alert ok show'; al.textContent = (data.message || 'Waypoint renamed.').toUpperCase();
+      globalUsername = data.username || v;
+      setPlayerName(globalUsername);
+      balloon('Traveler → ' + globalUsername + ' 🌸','gold');
+      setTimeout(()=>{ closeModal('userModal'); window.location.reload(); }, 1500);
+    } else {
+      al.className = 'pane-alert err show'; al.textContent = (data.error || 'Could not update username.').toUpperCase();
+    }
+  } catch(e){ al.className = 'pane-alert err show'; al.textContent = 'NETWORK ERROR UPDATING USERNAME.'; }
+}
+/* ---------- matchmaking, rooms & solo (live) ---------- */
+function openGate(){
+  $('gateTitle').textContent = 'Solo practice awaits';
+  $('gateText').textContent = 'This trial has no solo path yet — but Minele and SZC Duel are open any time. Pick their slab and press Solo Practice.';
+  $('gateNote').textContent = 'SOLO PATH · COMING SOON';
+  openModal('gateModal');
+}
+function openSoloGate(){
+  const mode = sessionStorage.getItem('selectedGameMode') || 'classic';
+  if(mode === 'minele'){ window.location.href = '/minele-solo'; return; }
+  if(mode === 'szc'){ window.location.href = '/szc-solo'; return; }
+  openGate();
+}
+async function joinMatchmaking(){
+  const btn = $('queueBtn');
+  const modeInteger = MODE_MAP[sessionStorage.getItem('selectedGameMode') || 'classic'] ?? 0;
+  if(btn){ btn.disabled = true; }
+  try {
+    const response = await fetch('/api/matchmaking/join', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ mode: modeInteger })
+    });
+    if(response.status === 401){
+      lockThisDevice('BANNED_PERMANENT');
+      window.location.href = '/?restricted=1';
+      return;
+    }
+    const data = await response.json();
+    if(response.ok && data.success){
+      window.location.href = data.redirectUrl || '/queue';
+    } else {
+      balloon(data.message || 'Matchmaking failed. Please try again.');
+      if(btn) btn.disabled = false;
+    }
+  } catch(e){
+    balloon('Could not connect to the matchmaking server.');
+    if(btn) btn.disabled = false;
+  }
+}
+async function generateCustomRoom(){
+  const modeInteger = MODE_MAP[sessionStorage.getItem('selectedGameMode') || 'classic'] ?? 0;
+  try {
+    const response = await fetch('/api/rooms/create', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ mode: modeInteger })
+    });
+    const data = await response.json();
+    if(response.ok && data.success){ window.location.href = data.redirectUrl || '/queue'; }
+    else { balloon('Could not create custom room.'); }
+  } catch(e){ balloon('Server connection error.'); }
+}
+function toggleJoin(){
+  const box = $('joinBox');
+  box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+  if(box.style.display === 'block'){ $('roomCodeInput').focus(); }
+}
+async function connectToCustomRoom(){
+  const v = $('roomCodeInput').value.trim();
+  if(!v){ balloon('Type a room code first, traveler 🌸'); return; }
+  try {
+    const response = await fetch('/api/rooms/join', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ roomCode: v })
+    });
+    const data = await response.json();
+    if(response.ok && data.success){ window.location.href = data.redirectUrl || '/queue'; }
+    else { balloon(data.message || 'Room not found.'); }
+  } catch(e){ balloon('Could not connect to room.'); }
+}
+
+/* ---------- drawer ---------- */
+function openDrawer(){ $('drawer').classList.add('show'); $('drawerBackdrop').classList.add('show'); }
+function closeDrawer(){ $('drawer').classList.remove('show'); $('drawerBackdrop').classList.remove('show'); }
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape'){
+    closeDrawer();
+    document.querySelectorAll('.mask.show').forEach(m => m.classList.remove('show'));
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter' || e.key === ' '){
+    const w = e.target.closest('.trial-slab');
+    if(w){ e.preventDefault(); w.click(); }
+  }
+});
+$('roomCodeInput').addEventListener('keydown', (e) => { if(e.key === 'Enter') connectToCustomRoom(); });
+
+/* ---------- notice ---------- */
+function dismissNotice(){ localStorage.setItem(APP + 'notice_seen', '1'); $('noticeOverlay').classList.remove('show'); }
+function notifyIfNeeded(){ if(!localStorage.getItem(APP + 'notice_seen')) $('noticeOverlay').classList.add('show'); }
+
+/* ---------- rotate gate is pure-CSS (see #rotatePromptOverlay) ---------- */
+
+/* ---------- profile, badges & socket guards ---------- */
+function setPlayerName(name){
+  const who = document.querySelector('.traveler .who b');
+  if(who) who.textContent = name || 'Traveler';
+  const cur = $('curNameInput');
+  if(cur) cur.value = name || '';
+}
+async function loadProfile(){
+  try {
+    const res = await fetch('/api/user/profile');
+    if(res.status === 401){ window.location.href = '/?restricted=1'; return; }
+    const user = await res.json();
+    globalUsername = user.username || '';
+    setPlayerName(globalUsername || 'Guest');
+  } catch(e){ /* stay as guest */ }
+}
+function lockThisDevice(token){
+  const val = token || 'BANNED_PERMANENT';
+  localStorage.setItem('mt_device_ban', val);
+  document.cookie = 'mt_device_ban=' + val + '; path=/; max-age=31536000; SameSite=Lax';
+  document.cookie = 'mt_device_ban_client=' + val + '; path=/; max-age=31536000; SameSite=Lax';
+}
+function wireSocket(){
+  if(typeof io !== 'function') return;
+  try {
+    const socket = io();
+    socket.on('force_device_lock', (data) => {
+      lockThisDevice(data && data.lockToken ? data.lockToken : 'BANNED_PERMANENT');
+    });
+    socket.on('force_logout', (data) => {
+      lockThisDevice('BANNED_PERMANENT');
+      alert((data && data.reason) || 'Your access has been restricted.');
+      window.location.href = (data && data.redirectUrl) || '/?restricted=1';
+    });
+    socket.on('redirect_to_lobby', (data) => {
+      const reason = (data && data.reason) || '';
+      if(reason.includes('restricted') || reason.includes('suspended') || reason.includes('Session')){
+        lockThisDevice('BANNED_PERMANENT');
+        alert(reason);
+        window.location.href = '/?restricted=1';
+      }
+    });
+  } catch(e){ /* socket unavailable */ }
+}
+async function signOut(){
+  closeDrawer();
+  try { await fetch('/api/auth/logout', { method:'POST' }); } catch(e){}
+  window.location.href = '/';
+}
+
+/* ---------- boot ---------- */
+(function boot(){
+  renderSlabs();
+  startSky();
+
+  const saved = sessionStorage.getItem('selectedGameMode') || sessionStorage.getItem(APP + 'mode') || 'classic';
+  selectMode(saved);
+
+  document.querySelectorAll('.trial-slab').forEach(w => {
+    w.addEventListener('click', () => sessionStorage.setItem(APP + 'mode', w.dataset.mode));
+  });
+
+  notifyIfNeeded();
+  wireSocket();
+  loadProfile();
+})();
+</script>
+</body>
+</html>
