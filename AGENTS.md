@@ -19,7 +19,7 @@ This repository contains the Mrivia website and game logic: sign-in, intro, clas
 |---|---|
 | Install | `npm install` |
 | Start | `npm start` |
-| Syntax check | `node --check server.js` |
+| Test | `npm test` |
 
 ## Conventions
 
