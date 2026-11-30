@@ -3,7 +3,6 @@
 .env.*
 !.env.example
 .vs/
-reports_storage/
 *.log
 .DS_Store
 Thumbs.db
