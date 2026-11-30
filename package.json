@@ -1,5 +1,5 @@
 {
-  "name": "mine-trivia",
+  "name": "mrivia",
   "version": "1.0.0",
   "description": "Minecraft-themed multiplayer puzzle and party games.",
   "main": "server.js",
@@ -19,8 +19,6 @@
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "express": "^5.2.1",
-    "socket.io": "^4.8.3",
-    "sqlite": "^5.1.1",
-    "sqlite3": "^6.0.1"
+    "socket.io": "^4.8.3"
   }
 }

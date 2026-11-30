@@ -11,7 +11,7 @@ This repository contains the Mrivia website and game logic: sign-in, intro, clas
 - Framework: Express 5 and Socket.IO 4
 - Package manager: npm
 - Database: libSQL-compatible database configured by environment variables
-- Key libraries: @libsql/client, cookie-parser, cors, sqlite, sqlite3
+- Key libraries: @libsql/client, cookie-parser, cors
 
 ## Commands
 
