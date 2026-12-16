@@ -56,7 +56,7 @@ A private room works the other way around. You create it, get a code like `SAKUR
 
 <img src="assets/screenshots/match/waiting.webp" alt="Waiting for players to arrive" width="100%" />
 
-Once the room is locked, everyone is sent to the game page for a short loading window — ten seconds from the public queue, five from a private room — then a five-second countdown and round one. SZC skips the loading window entirely: a duel starts as soon as the second player joins.
+Once the room is locked, everyone is sent to the game page for a short loading window — ten seconds from the public queue, five from a private room — then a five-second countdown and round one. A public SZC duel is the one exception: it skips the loading window and starts the moment the second player joins.
 
 <img src="assets/screenshots/match/countdown.webp" alt="The final seconds of the match countdown" width="100%" />
 
@@ -138,7 +138,7 @@ To come back, reload the game page with the same account while the match is stil
 
 SZC is the exception. A duel can't wait, so the moment you drop, your score goes to zero and a bot starts picking random mobs for you. If you make it back before the duel ends, you can take the controls again, but the points you lost are gone.
 
-In the other four modes, going quiet is treated the same way. If you don't guess in a Classic or Recipe round, submit a Minele row, or draw or guess in Pixelary, the server marks you DISCONNECTED when that round closes. Your score and seat stay put, and your next action clears the badge. The rules panel calls it AFK; the state is the same because the effect on the room is the same.
+In the other four modes, going quiet is treated the same way. If you don't guess in a Classic or Recipe round, submit a Minele row, or draw or guess in Pixelary, the server marks you DISCONNECTED when that round or row closes. Your score and seat stay put, and your next action clears the badge. The rules panel calls it AFK; the state is the same because the effect on the room is the same.
 
 <div align="center">
 
