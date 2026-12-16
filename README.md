@@ -78,7 +78,7 @@ A category appears and an answer hides behind blanks. One letter is already show
 
 <img src="assets/screenshots/modes/classic-1.webp" alt="A Classic Mrivia round" width="49%" /> <img src="assets/screenshots/modes/classic-2.webp" alt="A later Classic Mrivia round" width="49%" />
 
-Points go to the first correct guess: 160, then 140, 120, and down by twenty to a floor of 20. Twelve rounds. The guess has to match exactly, so "pickaxe" is an answer and "diamond pickaxe" is a chat message.
+Points go to the first correct guess: 160, then 140, 120, and down by twenty to a floor of 20. There are twelve rounds, and the guess has to match exactly, so "pickaxe" is an answer and "diamond pickaxe" is a chat message.
 
 ### Pixelary
 
@@ -96,7 +96,7 @@ A crafting grid starts with one ingredient and adds another every seven seconds.
 
 <img src="assets/screenshots/modes/recipe-1.webp" alt="Recipe Guess with the grid filling in" width="49%" /> <img src="assets/screenshots/modes/recipe-2.webp" alt="A finished Recipe Guess board" width="49%" />
 
-First correct answer takes 200, then 150, 100, and 50. Eight rounds.
+The first correct answer takes 200, then 150, 100, and 50. The match runs for eight rounds.
 
 ### Minele
 
@@ -112,7 +112,7 @@ Green is the right letter in the right place; orange is the right letter in the 
 
 <img src="assets/screenshots/modes/lead-szc.webp" alt="SZC Duel selected in the Bloom lobby" width="100%" />
 
-Two players, three mobs, thirty seconds. Skeleton beats creeper, creeper beats zombie, zombie beats skeleton. Neither choice is visible until both are locked in, so there's nothing to read and nothing to counter — you pick, and then you find out.
+It's two players, three mobs, and thirty seconds to choose. Skeleton beats creeper, creeper beats zombie, zombie beats skeleton. Neither choice is visible until both are locked in, so there's nothing to read and nothing to counter — you pick, and then you find out.
 
 <img src="assets/screenshots/modes/szc-1.webp" alt="Waiting for an SZC opponent" width="100%" />
 
