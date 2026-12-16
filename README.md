@@ -4,7 +4,7 @@
 
 **Five Minecraft minigames, played live against real people — no download, no mods, just a link!**
 
-<img src="assets/screenshots/intro/mrivia-intro.webp?v=3" alt="The full Mrivia intro cinematic" width="100%" />
+<img src="assets/screenshots/intro/mrivia-intro.webp?v=4" alt="The full Mrivia intro cinematic" width="100%" />
 
 </div>
 
