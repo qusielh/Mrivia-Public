@@ -160,7 +160,7 @@ This repository is the game, not the whole website. The hosted version wraps a s
 
 <img src="assets/screenshots/extras/inbox.webp" alt="The official inbox" width="100%" />
 
-The tour screenshots come from the hosted build, which is why the menus show inbox, support, and report links that this repo leaves out. Everything before this section — both lobbies, the rooms, all five games, the scoring, the leaderboard — is in this repo and playable.
+The tour screenshots come from the hosted build, which is why the menus show About Me, the Hall of Legends, inbox, support, and report links that this repo leaves out. Everything before this section — both lobbies, the rooms, all five games, the scoring, the leaderboard — is in this repo and playable.
 
 ## Under the hood
 
