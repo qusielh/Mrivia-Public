@@ -4,7 +4,7 @@
 
 **Five Minecraft minigames, played against other people in your browser.**
 
-<a href="assets/screenshots/intro/mrivia-intro.mp4"><img src="assets/screenshots/intro/mrivia-intro.webp" alt="The Mrivia title reveal" width="100%" /></a>
+<a href="assets/screenshots/intro/mrivia-intro.mp4"><img src="assets/screenshots/intro/mrivia-intro.webp?v=2" alt="The Mrivia title reveal" width="100%" /></a>
 
 <sub>The title reveal from the opening cinematic, at sixty frames a second. Click it for the full eleven-second intro.</sub>
 
@@ -24,7 +24,7 @@ The rail below is the same mode selector from the Bloom lobby, wired to this pag
 
 ## The front page is the sign-up
 
-<img src="assets/screenshots/intro/signin.webp" alt="The Mrivia sign-in page over a cherry blossom forest" width="100%" />
+<img src="assets/screenshots/intro/signin.webp?v=2" alt="The Mrivia sign-in page over a cherry blossom forest" width="100%" />
 
 Signing up takes one screen: a username, a password if you want one, and Continue. Leave the password empty and the server generates a key that starts with `MINE_` and shows it once. Copy it somewhere you'll still have it next month — that key is the account. You can change your username once a week; the key is what stays.
 
