@@ -1,18 +1,16 @@
 <div align="center">
 
-<img src="assets/logo.webp" alt="Mrivia" width="300" />
+<img src="assets/logo.webp?v=2" alt="Mrivia" width="300" />
 
-**Five Minecraft minigames, played against other people in your browser.**
+**Five Minecraft minigames, played live against real people — no download, no mods, just a link!**
 
-<a href="assets/screenshots/intro/mrivia-intro.mp4"><img src="assets/screenshots/intro/mrivia-intro.webp?v=2" alt="The Mrivia title reveal" width="100%" /></a>
-
-<sub>The title reveal from the opening cinematic, at sixty frames a second. Click it for the full eleven-second intro.</sub>
+<img src="assets/screenshots/intro/mrivia-intro.webp?v=3" alt="The full Mrivia intro cinematic" width="100%" />
 
 </div>
 
-Mrivia is short for Minetrivia. It's a gift to the Minecraft community: Minecraft is my favorite game, and I wanted to build a place where fans could test what they know against each other without downloading anything. One link, a username, and you're in a room.
+Mrivia is short for Minetrivia. It's my gift to the Minecraft community: Minecraft is my favorite game, and I wanted to build a place where fans could test what they know against each other without downloading anything. You open a link, pick a username, and you're in a room.
 
-The games are takes on things you already know from Minecraft: crafting recipes, item categories, mob fights, drawing, and a Wordle board made of Minecraft words. Each one gives those ideas a clock, a room, and a live scoreboard. You can play one match and leave, or stay for a full night. The account keeps every point either way.
+The five games take ideas you already know from Minecraft — crafting recipes, item categories, mob fights, drawing, and a Wordle board built from Minecraft words — and give each one a clock, a room, and a live scoreboard. You can play a single match and leave, or stay for a full night. Either way, every point you finish a match with stays on your account.
 
 The rail below is the same mode selector from the Bloom lobby, wired to this page. Each tile jumps to that game's section.
 
@@ -26,13 +24,15 @@ The rail below is the same mode selector from the Bloom lobby, wired to this pag
 
 <img src="assets/screenshots/intro/signin.webp?v=2" alt="The Mrivia sign-in page over a cherry blossom forest" width="100%" />
 
-Signing up takes one screen: a username, a password if you want one, and Continue. Leave the password empty and the server generates a key that starts with `MINE_` and shows it once. Copy it somewhere you'll still have it next month — that key is the account. You can change your username once a week; the key is what stays.
+Signing up takes one screen: choose a username, add a password if you want one, and press Continue. Leave the password empty and the server generates a key that starts with `MINE_` and shows it once. That key works as your password, so copy it somewhere you'll still have it next month.
 
-The intro cinematic plays when the page loads. Clicking anywhere skips it, and the Intro toggle in the corner turns it off for future visits. The clip at the top of this page is the reveal from that sequence.
+Either way, the account is a username, a credential, and a score. Your username can change once a week. Your password can change whenever you're signed in, from the lobby menu: enter a new one (at least three characters), confirm it, and it takes effect the next time you sign in. The form doesn't ask for the old password; being signed in is enough. The new password replaces the old credential, so if you were using a generated key, that key stops working the moment you save. There's no email reset, so if you sign out without a password and without your key, that account is gone.
+
+The intro cinematic plays when the page loads. Clicking anywhere skips it, and the Intro toggle in the corner turns it off for future visits. The animation at the top of this page is the full sequence, start to finish.
 
 ## Two lobbies, one set of rooms
 
-Classic puts everything on one card: the mode selector across the top, public matchmaking and offline training side by side, private rooms underneath, and the global leaderboard on the right. Solo practice is live for Minele (a casual Wordle with no timer) and SZC (a bot duel); the other three are marked coming soon.
+Classic puts the whole lobby on one card: the mode selector across the top, public matchmaking and offline training side by side, private rooms underneath, and the global leaderboard on the right. Solo practice is live for Minele (casual Wordle with no timer) and SZC (a duel against a training bot); the other three are marked coming soon.
 
 <img src="assets/screenshots/lobby/classic.webp" alt="The classic Mrivia lobby with its mode selector and matchmaking panel" width="100%" />
 
@@ -44,13 +44,13 @@ Bloom takes the same lobby and opens up the middle. The rail stays, but the sele
 
 <img src="assets/screenshots/match/queue.webp" alt="The public matchmaking queue" width="100%" />
 
-You don't pick a room in the public queue. The server drops you into the first one with a free seat and starts a two-minute clock. A match needs at least three players. If the clock runs out with three or more, the game starts with whoever is there. If the room fills first, the timer drops to five seconds, because once every seat is taken there's nothing left to wait for.
+Public matchmaking doesn't let you pick a room. You choose a mode, and the server drops you into the first open room with a free seat and starts a two-minute clock. A public match needs at least three players. If the clock runs out with three or more, the game starts with whoever is there. If the room fills first, the timer drops to five seconds, because once every seat is taken there's nothing left to wait for.
 
-SZC doesn't use the queue. A duel is two people, so the room waits for a second player and starts the moment they arrive.
+SZC skips the queue timer. A duel is two people, so a public SZC room waits for a second player and starts the moment they arrive.
 
 <img src="assets/screenshots/match/private-room.webp" alt="A private room with a SAKURA room code" width="100%" />
 
-A private room works the other way around. You create it, get a code like `SAKURA-4821`, and give the code to the people you want to play with. There's no matchmaking and no queue timer: the room waits until everyone in it has pressed ready, and two people is enough to start. If someone has to step away, the room will still be there when they come back.
+A private room works the other way around. You create it, get a code like `SAKURA-4821`, and give the code to the people you want to play with. There's no matchmaking and no queue timer: the room waits until everyone in it has pressed ready, and two players is enough to start. A private room that empties while it's still waiting is cleaned up after thirty seconds, so a disconnected host has time to come back with the code.
 
 ## From ready to results
 
@@ -60,7 +60,7 @@ Once the room is locked, everyone is sent to the game page for a short loading w
 
 <img src="assets/screenshots/match/countdown.webp" alt="The final seconds of the match countdown" width="100%" />
 
-After that, every mode runs on its own round clock. A round closes when the room has finished with it or the clock reaches zero, and then there's a five-second intermission — three seconds in SZC — to read the score before the next one begins.
+After that, every mode runs on its own round clock. A round closes when the room has finished with it or the clock reaches zero, and then there's a five-second intermission — three seconds in SZC — to read the score before the next round begins.
 
 <img src="assets/screenshots/match/results.webp" alt="Final standings after a match" width="100%" />
 
@@ -78,13 +78,13 @@ A category appears and an answer hides behind blanks. One letter is already show
 
 <img src="assets/screenshots/modes/classic-1.webp" alt="A Classic Mrivia round" width="49%" /> <img src="assets/screenshots/modes/classic-2.webp" alt="A later Classic Mrivia round" width="49%" />
 
-Points go to the first correct guess: 160, then 140, 120, and down by twenty to a floor of 20. There are twelve rounds, and the guess has to match exactly, so "pickaxe" is an answer and "diamond pickaxe" is a chat message.
+The first correct guess is worth 160 points, and each solver after that takes 20 less, down to a floor of 20. There are twelve rounds, and the guess has to match exactly, so "pickaxe" is an answer and "diamond pickaxe" is a chat message.
 
 ### Pixelary
 
 <img src="assets/screenshots/modes/lead-pixelary.webp" alt="Pixelary selected in the Bloom lobby" width="100%" />
 
-Everyone gets one turn with the brush. The painter sees the word; the rest of the room sees an empty canvas and types guesses into chat. A correct guess is 120 points for the guesser and 30 for the painter, which is why a painter with a loud room does well. Each turn is two minutes. If the painter hasn't drawn a single stroke after the first minute, the room skips the turn and moves on. A full room is six turns, one per player.
+Everyone gets one turn with the brush. The painter sees the word; the rest of the room sees an empty canvas and types guesses into chat. A correct guess is 120 points for the guesser and 30 for the painter, which is why a painter with a loud room does well. Each turn lasts two minutes. If the painter hasn't drawn a single stroke after the first minute, the room skips the turn and moves on. A full room is six turns, one per player.
 
 <img src="assets/screenshots/modes/pixelary.webp" alt="Pixelary with a drawing in progress and guesses in chat" width="100%" />
 
@@ -96,23 +96,23 @@ A crafting grid starts with one ingredient and adds another every seven seconds.
 
 <img src="assets/screenshots/modes/recipe-1.webp" alt="Recipe Guess with the grid filling in" width="49%" /> <img src="assets/screenshots/modes/recipe-2.webp" alt="A finished Recipe Guess board" width="49%" />
 
-The first correct answer takes 200, then 150, 100, and 50. The match runs for eight rounds.
+The first correct answer is worth 200 points, then 150, 100, and 50. The match runs for eight rounds.
 
 ### Minele
 
 <img src="assets/screenshots/modes/lead-minele.webp" alt="Minele selected in the Bloom lobby" width="100%" />
 
-A word between three and seven letters, and a board for each player. The room moves through the rows together: when everyone still guessing has submitted, or the ninety-second row clock runs out, the row closes for the whole room and the next one opens. You can't run ahead, and you can't sit on a row without spending it.
+Each round picks a word between three and seven letters, and every player gets a board. The room moves through the rows together: when everyone still guessing has submitted, or the ninety-second row clock runs out, the row closes for the whole room and the next one opens. You can't run ahead, and you can't sit on a row without spending it.
 
 <img src="assets/screenshots/modes/minele-1.webp" alt="A Minele board" width="49%" /> <img src="assets/screenshots/modes/minele-2.webp" alt="A later Minele row" width="49%" />
 
-Green is the right letter in the right place; orange is the right letter in the wrong place. A three-letter word gives you four attempts; longer words give you one per letter. Four rounds, and solving earlier pays more: 200, 150, 100, 50.
+Green is the right letter in the right place; orange is the right letter in the wrong place. A three-letter word gives you four attempts; longer words give you one per letter. The match runs for four rounds, and solving earlier pays more: 200, 150, 100, 50.
 
 ### SZC Duel
 
 <img src="assets/screenshots/modes/lead-szc.webp" alt="SZC Duel selected in the Bloom lobby" width="100%" />
 
-It's two players, three mobs, and thirty seconds to choose. Skeleton beats creeper, creeper beats zombie, zombie beats skeleton. Neither choice is visible until both are locked in, so there's nothing to read and nothing to counter — you pick, and then you find out.
+A duel is two players, three mobs, and thirty seconds to choose. Skeleton beats creeper, creeper beats zombie, zombie beats skeleton. Neither choice is visible until both are locked in, so there's nothing to read and nothing to counter — you pick, and then you find out.
 
 <img src="assets/screenshots/modes/szc-1.webp" alt="Waiting for an SZC opponent" width="100%" />
 
@@ -120,7 +120,7 @@ It's two players, three mobs, and thirty seconds to choose. Skeleton beats creep
 
 <img src="assets/screenshots/modes/szc-3.webp" alt="SZC late in a duel" width="49%" /> <img src="assets/screenshots/modes/szc-4.webp" alt="The SZC winner screen" width="49%" />
 
-It's best of five: first to three round wins takes the duel, and ties replay the round. The winner gets 250 points; the loser gets nothing.
+It's best of five: first to three round wins takes the duel, and a tie replays the round. The winner gets 250 points; the loser gets nothing.
 
 ## When someone disconnects
 
@@ -130,11 +130,11 @@ It's best of five: first to three round wins takes the duel, and ties replay the
 
 </div>
 
-A disconnect during a match happens when the connection between your browser and the server drops. Wi-Fi blips, the laptop sleeps, the browser crashes, or you close the tab. The server sees the connection close and marks your scoreboard card DISCONNECTED instead of deleting you from the match.
+A disconnect during a match happens when the connection between your browser and the server drops. Wi-Fi blips, the laptop sleeps, the browser crashes, or you close the tab. The server sees the socket close and marks your scoreboard card DISCONNECTED instead of deleting you from the match.
 
-The match keeps going. Your score stays exactly where it was — the badge is on the name, not deducted from the total. If the round was waiting on you, the server checks the rest of the room and moves on as soon as everyone else is done; it won't hold five people because one browser vanished. In Pixelary, a painter who drops hands the turn to the next painter. If the whole room empties, the server saves every score and closes it.
+The match keeps going. Your score stays exactly where it was — the badge sits on the name, and the total does not move. If the round was waiting on you, the server checks the rest of the room and moves on as soon as everyone else is done; it won't hold five people because a single browser vanished. In Pixelary, a painter who drops hands the turn to the next painter. If the whole room empties, the server saves every score and closes it.
 
-To come back, reload the game page with the same account while the match is still running. The site remembers which room you were in, so reloading puts you back in the same seat. The badge clears, a system message says you reconnected, and you drop back into the match wherever it is, with your score intact. If the board freezes after your connection returns, one more reload re-sends the join request. If the match ended while you were away, the room is gone and the link takes you back to the lobby.
+To come back, reload the game page while the match is still running. A signed cookie still points at the room, so the reload puts you back in the same seat. The badge clears, a system message says you reconnected, and you drop back into the match wherever it is, with your score intact. If the match ended while you were away, the room is gone and the link takes you back to the lobby.
 
 SZC is the exception. A duel can't wait, so the moment you drop, your score goes to zero and a bot starts picking random mobs for you. If you make it back before the duel ends, you can take the controls again, but the points you lost are gone.
 
@@ -148,13 +148,13 @@ In the other four modes, going quiet is treated the same way. If you don't guess
 
 Hitting Leave Arena is the permanent version. The card says LEFT, the seat is closed for the rest of the match, and you can't submit guesses to that room anymore. The points you already earned still count — the server pays every score before the room is deleted. In SZC, leaving zeroes your score instead, because a forfeit shouldn't pay.
 
-If you close the tab while you're still in a public queue, you're just removed from the queue; if that empties the room, the room is deleted. A private room waits thirty seconds for someone to come back before it's cleaned up.
+If you close the tab while you're still in a public queue, you're just removed from the queue; if that empties the room, the room is deleted. An empty private waiting room waits thirty seconds for someone to come back before it's cleaned up.
 
 ## Names, chat, and the rules panel
 
 <img src="assets/screenshots/safety/rules-1.webp" alt="The first half of the rules and notices panel" width="100%" />
 
-The account is a username, a key, and a score. Usernames are three to sixteen characters — letters, numbers, single spaces, underscores — and you can change yours once a week. Every change is logged, so the leaderboard can follow you without letting you erase the history behind a name.
+The account is a username, a credential, and a score. A credential is either a password you chose or the `MINE_` key the server generated for you. Usernames are three to sixteen characters — letters, numbers, single spaces, underscores — and you can change yours once a week. Every rename is logged, so the leaderboard can follow you without letting you erase the history behind a name.
 
 Chat goes through a filter that normalizes leetspeak before it checks for anything, and a whitelist keeps real Minecraft words from being caught by accident. The filter runs on guesses too, so a wrong answer can't smuggle anything through.
 
@@ -186,13 +186,13 @@ gameCore.js        waiting -> countdown -> rounds -> intermission -> results
 modes/             one file per game
 ```
 
-Sessions live in signed cookies, and custom passwords are stored as a keyed HMAC rather than plain text. Rooms are capped at six players for Classic and Pixelary, four for Recipe and Minele, and two for SZC, and they live in memory until they're empty. Empty rooms are deleted as they empty, and scores are written to the database before a room is removed.
+Sessions live in signed cookies, and custom passwords are stored as a keyed HMAC rather than plain text. Rooms are capped at six players for Classic and Pixelary, four for Recipe and Minele, and two for SZC, and they live in memory rather than in the database. Empty public rooms are deleted immediately; an empty private waiting room gets a thirty-second grace period. Scores are written to the database before a room is removed.
 
 Pages have clean URLs — `/lobby`, `/bloom`, `/mrivia`, and so on — and the old `.html` addresses redirect permanently, so old bookmarks still work.
 
 ## Run it locally
 
-Node 18 or newer and a libSQL database. A local file is fine.
+You need Node 18 or newer and a libSQL database. A local file is fine.
 
 ```sh
 npm install
