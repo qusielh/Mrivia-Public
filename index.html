@@ -904,7 +904,8 @@
         let coreRadius = 14;
         let introLoopId = null;
         let bgLoopId = null;
-        let introAutoFadeTimer = null;
+        let introHoldTimer = null;
+        let introRestartTimer = null;
         let isIntroRunning = false;
 
         // 🟢 Track screen center to calculate zoom / F11 pixel shift
@@ -939,7 +940,10 @@
         function skipIntroDirectly() {
             if (!introOverlay || !isIntroRunning) return;
             isIntroRunning = false;
-            if (introAutoFadeTimer) clearTimeout(introAutoFadeTimer);
+            if (introHoldTimer) clearTimeout(introHoldTimer);
+            if (introRestartTimer) clearTimeout(introRestartTimer);
+            introHoldTimer = null;
+            introRestartTimer = null;
 
             introOverlay.classList.add('fade-out');
 
@@ -1163,6 +1167,28 @@
             }
         }
 
+        function restartIntroSequence() {
+            if (!isIntroRunning) return;
+            introHoldTimer = null;
+
+            // Let the title card fade out before the butterflies return to the
+            // corners, so the loop never cuts in the middle of the reveal.
+            if (cardWrapper) cardWrapper.classList.remove('active');
+
+            introRestartTimer = setTimeout(() => {
+                if (!isIntroRunning) return;
+                introRestartTimer = null;
+
+                animState = 'APPROACH';
+                coreRadius = 14;
+                sparkles = [];
+                butterflies = [
+                    new PerfectTangentButterfly('top-right'),
+                    new PerfectTangentButterfly('bottom-left')
+                ];
+            }, 1100);
+        }
+
         function drawImplodingCore(centerX, centerY) {
             coreRadius -= 4.6;
 
@@ -1182,8 +1208,8 @@
                 triggerExplosion(centerX, centerY);
                 if (cardWrapper) cardWrapper.classList.add('active');
 
-                introAutoFadeTimer = setTimeout(() => {
-                    skipIntroDirectly();
+                introHoldTimer = setTimeout(() => {
+                    restartIntroSequence();
                 }, 5000);
             }
         }
@@ -1237,7 +1263,16 @@
                 return;
             }
 
+            if (introHoldTimer) clearTimeout(introHoldTimer);
+            if (introRestartTimer) clearTimeout(introRestartTimer);
+            introHoldTimer = null;
+            introRestartTimer = null;
+
             isIntroRunning = true;
+            animState = 'APPROACH';
+            coreRadius = 14;
+            sparkles = [];
+            if (cardWrapper) cardWrapper.classList.remove('active');
             prevCenterX = window.innerWidth / 2;
             prevCenterY = window.innerHeight / 2;
             resizeIntroCanvases();
