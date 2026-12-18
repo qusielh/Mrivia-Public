@@ -2,15 +2,17 @@
 
 <img src="assets/logo.webp?v=2" alt="Mrivia" width="300" />
 
-**Five Minecraft minigames, played live against real people — no download, no mods, just a link!**
+**Trivia & challenging Multiplayer Minigames About MineCraft On the Web!**
 
-<img src="assets/screenshots/intro/mrivia-intro.webp?v=4" alt="The full Mrivia intro cinematic" width="100%" />
+<img src="assets/screenshots/intro/mrivia-intro.webp?v=5" alt="The full Mrivia intro cinematic" width="100%" />
 
 </div>
 
-Mrivia is short for Minetrivia. It's my gift to the Minecraft community: Minecraft is my favorite game, and I wanted to build a place where fans could test what they know against each other without downloading anything. You open a link, pick a username, and you're in a room.
+Mrivia is basically Minetrivia — that's where the name comes from. It's my first ever public project, a gift to the Minecraft community as Minecraft is my favorite game, and I wanted to build a place where we as fans can spend fun time together, testing our knowledge and competing to see who is the true fan of MineCraft.
 
-The five games take ideas you already know from Minecraft — crafting recipes, item categories, mob fights, drawing, and a Wordle board built from Minecraft words — and give each one a clock, a room, and a live scoreboard. You can play a single match and leave, or stay for a full night. Either way, every point you finish a match with stays on your account.
+It's pretty straightforward. You open a link, pick a username, and you're in! I hope you have as much fun in there as I did building it.
+
+The five games take ideas you already know from Minecraft — crafting recipes, item categories, mob fights, drawing, and a Wordle board built from Minecraft words — and give each one a clock, a room, and a live scoreboard. You can also enjoy single-player/practice mode for Minele (Wordle) & SZC (basically RPS).
 
 The rail below is the same mode selector from the Bloom lobby, wired to this page. Each tile jumps to that game's section.
 
@@ -24,19 +26,19 @@ The rail below is the same mode selector from the Bloom lobby, wired to this pag
 
 <img src="assets/screenshots/intro/signin.webp?v=2" alt="The Mrivia sign-in page over a cherry blossom forest" width="100%" />
 
-Signing up takes one screen: choose a username, add a password if you want one, and press Continue. Leave the password empty and the server generates a key that starts with `MINE_` and shows it once. That key works as your password, so copy it somewhere you'll still have it next month.
+Signing up takes one screen: choose a username, add a password if you want one, and press Continue. Leave the password empty and the server generates a key that starts with `MINE_` and shows it once. Don't forget to save your password (or that key) — it's your only way to access your account!
 
-Either way, the account is a username, a credential, and a score. Your username can change once a week. Your password can change whenever you're signed in, from the lobby menu: enter a new one (at least three characters), confirm it, and it takes effect the next time you sign in. The form doesn't ask for the old password; being signed in is enough. The new password replaces the old credential, so if you were using a generated key, that key stops working the moment you save. There's no email reset, so if you sign out without a password and without your key, there is no way back into that account.
+Either way, your account is a username, a credential, and a score. You can change your username once a week. You can change your password whenever you're signed in, from the lobby menu: enter a new one (at least three characters), confirm it, and it takes effect the next time you sign in. The form doesn't ask for the old password — being signed in is enough. The new password replaces the old credential, so if you were using a generated key, that key stops working the moment you save. There's no email reset, so if you sign out without a password and without your key, there is no way back into that account.
 
-The intro cinematic plays when the page loads. Clicking anywhere skips it, and the Intro toggle in the corner turns it off for future visits. The animation at the top of this page is the full sequence, start to finish.
+The intro cinematic plays when the page loads and keeps repeating until you click anywhere to skip it; the Intro toggle in the corner turns it off for future visits. The animation at the top of this page is the full sequence, start to finish, and it loops too.
 
 ## Two lobbies, one set of rooms
 
-Classic puts the whole lobby on one card: the mode selector across the top, public matchmaking and offline training side by side, private rooms underneath, and the global leaderboard on the right. Solo practice is live for Minele (casual Wordle with no timer) and SZC (a duel against a training bot); the other three are marked coming soon.
+Classic keeps the whole lobby on one card: the mode selector across the top, public matchmaking and offline training side by side, private rooms underneath, and the global leaderboard on the right. Solo practice is live for Minele (casual Wordle with no timer) and SZC (a duel against a training bot); the other three are marked coming soon.
 
 <img src="assets/screenshots/lobby/classic.webp" alt="The classic Mrivia lobby with its mode selector and matchmaking panel" width="100%" />
 
-Bloom takes the same lobby and opens up the middle. The rail stays, but the selected game gets a stage — a live canvas for Pixelary, the three mob cards for SZC — with the queue and room buttons underneath. Nothing changes underneath: same rooms, same players, same server. Bloom only changes what you look at while you wait.
+Bloom takes that same lobby and opens up the middle. The rail stays, but the game you picked gets a stage — a live canvas for Pixelary, the three mob cards for SZC — with the queue and room buttons underneath. Nothing changes underneath: same rooms, same players, same server. Bloom only changes what you look at while you wait.
 
 <img src="assets/screenshots/lobby/bloom.webp" alt="The Bloom lobby with its stage and mode rail" width="100%" />
 
@@ -44,13 +46,13 @@ Bloom takes the same lobby and opens up the middle. The rail stays, but the sele
 
 <img src="assets/screenshots/match/queue.webp" alt="The public matchmaking queue" width="100%" />
 
-Public matchmaking doesn't let you pick a room. You choose a mode, and the server drops you into the first open room with a free seat and starts a two-minute clock. A public match needs at least three players. If the clock runs out with three or more, the game starts with whoever is there. If the room fills first, the timer drops to five seconds, because once every seat is taken there's nothing left to wait for.
+Public matchmaking doesn't let you pick a room. You choose a mode, and the server drops you into the first open room with a free seat and starts a two-minute clock. A public match needs at least three players. If the clock runs out with three or more, the game starts with whoever is there. If the room fills first, the timer drops to five seconds — once every seat is taken, there's nothing left to wait for.
 
 SZC skips the queue timer. A duel is two people, so a public SZC room waits for a second player and starts the moment they arrive.
 
 <img src="assets/screenshots/match/private-room.webp" alt="A private room with a SAKURA room code" width="100%" />
 
-A private room works the other way around. You create it, get a code like `SAKURA-4821`, and give the code to the people you want to play with. There's no matchmaking and no queue timer: the room waits until everyone in it has pressed ready, and two players is enough to start. A private room that empties while it's still waiting is cleaned up after thirty seconds, so a disconnected host has time to come back with the code.
+A private room works the other way around. You create it, get a code like `SAKURA-4821`, and give that code to the people you want to play with. There's no matchmaking and no queue timer: the room waits until everyone in it has pressed ready, and two players is enough to start. A private room that empties while it's still waiting is cleaned up after thirty seconds, so a host who dropped has time to come back with the code.
 
 ## From ready to results
 
@@ -68,7 +70,7 @@ At the end you get the standings. Every point is written to the account before t
 
 ## The five games
 
-All five share the room flow, the chat, and the scoreboard. What changes is what you do with the clock.
+All five share the room flow, the chat, and the scoreboard. What changes is what you do with the clock — and that's where each game gets its own personality.
 
 ### Classic Mrivia
 
@@ -92,7 +94,7 @@ Everyone gets one turn with the brush. The painter sees the word; the rest of th
 
 <img src="assets/screenshots/modes/lead-recipe.webp" alt="Recipe Guess selected in the Bloom lobby" width="100%" />
 
-A crafting grid starts with one ingredient and adds another every seven seconds. You're naming the item that comes out, not the ingredients. Two ingredients means a fourteen-second round; six means forty-two. A confident early guess can beat someone who actually knows the recipe, which is the point.
+A crafting grid starts with one ingredient and adds another every seven seconds. You're naming the item that comes out, not the ingredients. Two ingredients means a fourteen-second round; six means forty-two. A confident early guess can beat someone who actually knows the recipe — that's the fun of it.
 
 <img src="assets/screenshots/modes/recipe-1.webp" alt="Recipe Guess with the grid filling in" width="49%" /> <img src="assets/screenshots/modes/recipe-2.webp" alt="A finished Recipe Guess board" width="49%" />
 
@@ -132,7 +134,7 @@ It's best of five: first to three round wins takes the duel, and a tie replays t
 
 A disconnect during a match happens when the connection between your browser and the server drops. Wi-Fi blips, the laptop sleeps, the browser crashes, or you close the tab. The server sees the socket close and marks your scoreboard card DISCONNECTED instead of deleting you from the match.
 
-The match keeps going. Your score stays exactly where it was — the badge sits on the name, and the total does not move. If the round was waiting on you, the server checks the rest of the room and moves on as soon as everyone else is done; it won't hold five people because a single browser vanished. In Pixelary, a painter who drops hands the turn to the next painter. If the whole room empties, the server saves every score and closes it.
+The match keeps going, and your score stays exactly where it was — the badge sits on the name, and the total does not move. If the round was waiting on you, the server checks the rest of the room and moves on as soon as everyone else is done; it won't hold five people because one browser vanished. In Pixelary, a painter who drops hands the turn to the next painter. If the whole room empties, the server saves every score and closes it.
 
 To come back, reload the game page while the match is still running. A signed cookie still points at the room, so the reload puts you back in the same seat. The badge clears, a system message says you reconnected, and you drop back into the match wherever it is, with your score intact. If the match ended while you were away, the room is gone and the link takes you back to the lobby.
 
@@ -160,7 +162,7 @@ Chat goes through a filter that normalizes leetspeak before it checks for anythi
 
 <img src="assets/screenshots/safety/rules-2.webp" alt="The rest of the rules and notices panel" width="100%" />
 
-The rest of the panel is worth one read. Don't share personal details, don't trust anyone claiming to speak for the game, and report someone with a screenshot that clearly shows their name and the message. It also settles the two questions I get most: guess "pickaxe", not "diamond pickaxe", and yes, you can install the site to your phone's home screen and play fullscreen.
+Please give the rest of the panel one read. Don't share personal details, don't trust anyone claiming to speak for the game, and report someone with a screenshot that clearly shows their name and the message. It also settles the two questions I get most: guess "pickaxe", not "diamond pickaxe", and yes, you can install the site to your phone's home screen and play fullscreen.
 
 ## What the hosted site adds
 
