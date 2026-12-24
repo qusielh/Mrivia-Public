@@ -18,7 +18,7 @@ The rail below is the same mode selector from the Bloom lobby, wired to this pag
 
 <div align="center">
 
-<a href="#classic-mrivia"><img src="assets/screenshots/modes/rail-classic.webp" alt="Classic Mrivia" width="19%" /></a> <a href="#pixelary"><img src="assets/screenshots/modes/rail-pixelary.webp" alt="Pixelary" width="19%" /></a> <a href="#recipe-guess"><img src="assets/screenshots/modes/rail-recipe.webp" alt="Recipe Guess" width="19%" /></a> <a href="#minele"><img src="assets/screenshots/modes/rail-minele.webp" alt="Minele" width="19%" /></a> <a href="#szc-duel"><img src="assets/screenshots/modes/rail-szc.webp" alt="SZC Duel" width="19%" /></a>
+<a href="#classic-mrivia"><img src="assets/screenshots/modes/rail-classic.webp?v=2" alt="Classic Mrivia" width="19%" /></a> <a href="#pixelary"><img src="assets/screenshots/modes/rail-pixelary.webp?v=2" alt="Pixelary" width="19%" /></a> <a href="#recipe-guess"><img src="assets/screenshots/modes/rail-recipe.webp?v=2" alt="Recipe Guess" width="19%" /></a> <a href="#minele"><img src="assets/screenshots/modes/rail-minele.webp?v=2" alt="Minele" width="19%" /></a> <a href="#szc-duel"><img src="assets/screenshots/modes/rail-szc.webp?v=2" alt="SZC Duel" width="19%" /></a>
 
 </div>
 
