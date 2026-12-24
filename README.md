@@ -4,7 +4,7 @@
 
 **Trivia & challenging Multiplayer Minigames About MineCraft On the Web!**
 
-<img src="assets/screenshots/intro/mrivia-intro.webp?v=7" alt="The full Mrivia intro cinematic" width="100%" />
+<img src="assets/screenshots/intro/mrivia-intro.webp?v=8" alt="The full Mrivia intro cinematic" width="100%" />
 
 </div>
 

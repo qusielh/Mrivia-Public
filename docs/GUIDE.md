@@ -4,7 +4,9 @@ This is the longer version of the [README](../README.md) — the account rules, 
 
 ## The intro
 
-The home page plays the intro once, then fades smoothly to the sign-in screen after a few seconds. If you'd rather skip straight in, click anywhere. The Intro toggle in the corner turns it off for future visits. The animation at the top of the README is the full sequence, start to finish, and it loops.
+The home page plays the intro once, then fades smoothly to the sign-in screen after a few seconds. If you'd rather skip straight in, click anywhere. The Intro toggle in the corner turns it off for future visits.
+
+The animation at the top of the README is the full sequence, start to finish, at native 1920×1080, and it loops. It has 676 frames, each a full-canvas opaque VP8 WebP image held for 17 ms, for about 6.8 MB total. Every frame is a keyframe with no alpha channel: transparent or delta-compressed 1080p WebP frames make Chrome use a slow blended decode path, while opaque frames finish decoding in roughly 20 ms. Chrome's image-animation scheduler still paces an animated `<img>` at roughly 34 frames a second on a 60 Hz display by alternating 17 ms and 33 ms frames, with an occasional 50 ms frame. That is a browser scheduling limit, not decode cost; the constant 17 ms duration avoids the longer stalls that the alternating 16/17 ms timing produced. The landing-page intro is separate: it still plays once and fades to sign-in, and the README copy does not change that.
 
 ## Accounts and signing in
 
