@@ -24,5 +24,6 @@ No tracked source comments contain TODO, FIXME, XXX, or HACK as of 2026-12-24. T
 
 ## Cleanup log
 
+- 2026-12-25 - Removed the temporary `%TEMP%\opencode-upload-probe.bin` files used for upload-speed checks. The successful HTTPS push needed no deploy key or SSH key files, so none were created.
 - 2026-12-24 - Removed the session scratch directory `%TEMP%\opencode\mrivia-play-check` (intro/rail candidate WebPs, captured frames, video/audio probes, screenshots, and probe scripts) because all measurements and decisions were recorded in `docs/PERFORMANCE.md`, `docs/DECISIONS.md`, and `docs/WORKLOG.md`. Also removed the leftover `%TEMP%\opencode-cast-profile-*` Chrome profile directories created by earlier probe runs. Verified that the scratch directory and profile directories no longer exist and that no Chrome or Node probe processes matching `mrivia-play-check` or `opencode-*profile` remain.
 - 2026-12-24 - Added `tmp/` to `.gitignore` so future project-local scratch stays untracked and easy to clean.

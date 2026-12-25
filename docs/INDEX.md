@@ -2,7 +2,7 @@
 
 - **Profile:** product
 - **Status:** working
-- **Last verified:** 2026-12-24 @ `80b1ace` (latest code change; project memory added in the following docs commit)
+- **Last verified:** 2026-12-24 @ `80b1ace` (latest code change; project memory added in the following docs commit and publication recorded 2026-12-25)
 - **Repository:** GitHub `origin` (public repository; refer to local `git remote -v` for the URL, which is intentionally not repeated in tracked docs)
 - **Audience:** Maintainers and contributors working on the Mrivia game server, browser pages, and README showcase
 
@@ -50,7 +50,7 @@ Mrivia is a Minecraft-themed multiplayer party game: players pick a username on 
 
 ## Current focus
 
-No code change is in progress. On 2026-12-24 the README inline intro was replaced with a smooth-looping opaque 1920x1080 WebP (`9a71b22`), the five mode-rail cards were trimmed to rounded RGBA tiles (`80b1ace`), and the repository was confirmed to have no invitation gate in its server code. The open follow-up is verifying a live public deployment when a deployment URL and hosting configuration are available; none is recorded in this repository.
+No code change is in progress. On 2026-12-24 the README inline intro was replaced with a smooth-looping opaque 1920x1080 WebP (`9a71b22`), the five mode-rail cards were trimmed to rounded RGBA tiles (`80b1ace`), and the repository was confirmed to have no invitation gate in its server code. Those commits and the project-memory commit (`9a03e5e`) were pushed to `origin/main` on 2026-12-25 and the remote ref was verified. The open follow-up is verifying a live public deployment when a deployment URL and hosting configuration are available; none is recorded in this repository.
 
 ## Related
 

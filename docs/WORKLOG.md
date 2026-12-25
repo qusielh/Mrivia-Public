@@ -2,6 +2,17 @@
 
 Newest first. Append-only. Never rewrite history. One entry per meaningful change. Docs map: [INDEX.md](INDEX.md).
 
+## 2026-12-25 - Publish the intro, rail, and project-memory commits to origin
+
+- **Goal:** Bring `origin/main` up to date with local `main` after the 2026-12-24 intro, rail-card, and project-memory work.
+- **Changes:** Pushed commits `9a71b22`, `80b1ace`, and `9a03e5e` to `origin/main` over HTTPS with HTTP/1.1, then recorded the publication in `docs/STATE.md` and `docs/INDEX.md`. No code, asset, or runtime configuration changed.
+- **Why:** Earlier HTTPS attempts using HTTP/1.1, HTTP/2, and chunked transfer all failed with HTTP 408 while the upload link ran at roughly 25-37 KB/s and the 6.36 MB pack could not finish. Once the upload speed recovered to about 203 KB/s, a normal HTTP/1.1 push completed. The approved temporary deploy-key fallback was not needed, so no SSH key or deploy key was created.
+- **Files:** `docs/WORKLOG.md`, `docs/STATE.md`, `docs/INDEX.md`, `docs/DEVNOTES.md`.
+- **Commits:** Worklog/publication docs commit following `9a03e5e` (confirm with `git log -- docs/WORKLOG.md`).
+- **Verification:** Push output moved `main` from `4292cb2` to `9a03e5e`; `git ls-remote origin refs/heads/main` returned `9a03e5e2b0a065c4b0bf1171252c61f0116f3442`, matching local `HEAD`; `git status -sb` showed `## main...origin/main`; `npm test` passed for 13 JavaScript files; `git diff --check` was clean. Temporary upload probes were deleted, session scratch and cast-profile directories were absent, and no probe Chrome or Node processes remained.
+- **Follow-ups:** Verify a live public deployment when a deployment URL and hosting configuration are available; none is recorded in this repository.
+- **Source:** direct [verified]
+
 ## 2026-12-24 - Initialize project memory and document verification state
 
 - **Goal:** Make the current state, decisions, measurements, and cleanup obligations durable in the repository instead of leaving them in session context.
